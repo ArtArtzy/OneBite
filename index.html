@@ -1,0 +1,3072 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Bangkok, at home.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ["Georgia", "Times New Roman", "serif"],
+              sans: ["Arial", "sans-serif"],
+            },
+            colors: { gold: "#c99043", cream: "#f3e9dc", ink: "#020a12" },
+          },
+        },
+      };
+    </script>
+    <style>
+      #language-switcher .language-button[aria-pressed="true"] {
+        background: #c99043;
+        color: white;
+      }
+
+      #language-switcher .language-button[aria-pressed="false"] {
+        background: transparent;
+      }
+
+      @keyframes hero-reveal {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes hero-logo-reveal {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.94);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .hero-reveal {
+        opacity: 0;
+        animation: hero-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      .hero-logo-reveal {
+        opacity: 0;
+        animation: hero-logo-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      @keyframes weekly-menu-change-next {
+        from {
+          opacity: 0;
+          transform: perspective(800px) rotateY(90deg);
+        }
+        to {
+          opacity: 1;
+          transform: perspective(800px) rotateY(0);
+        }
+      }
+      @keyframes weekly-menu-change-previous {
+        from {
+          opacity: 0;
+          transform: perspective(800px) rotateY(-90deg);
+        }
+        to {
+          opacity: 1;
+          transform: perspective(800px) rotateY(0);
+        }
+      }
+      .weekly-menu-change-next,
+      .weekly-menu-change-previous {
+        animation-duration: 0.9s;
+        animation-timing-function: ease-out;
+        backface-visibility: hidden;
+      }
+      .weekly-menu-change-next {
+        animation-name: weekly-menu-change-next;
+      }
+      .weekly-menu-change-previous {
+        animation-name: weekly-menu-change-previous;
+      }
+      .hero-delay-1 {
+        animation-delay: 0.15s;
+      }
+      .hero-delay-2 {
+        animation-delay: 0.35s;
+      }
+      .hero-delay-3 {
+        animation-delay: 0.55s;
+      }
+      .hero-delay-4 {
+        animation-delay: 0.75s;
+      }
+
+      .hero-cta,
+      .weekly-menu-button,
+      .private-dining-button,
+      .catering-button,
+      .story-button,
+      .contact-whatsapp-button {
+        height: 50px;
+      }
+
+      .contact-whatsapp-button > img {
+        filter: brightness(0) invert(1);
+      }
+
+      #block-6 .contact-whatsapp-icon {
+        filter: brightness(0) saturate(100%) invert(58%) sepia(33%) saturate(791%)
+          hue-rotate(357deg) brightness(90%) contrast(90%);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hero-reveal,
+        .hero-logo-reveal,
+        .weekly-menu-change-next,
+        .weekly-menu-change-previous {
+          animation: none;
+          opacity: 1;
+        }
+      }
+      /* Block 1 uses the tall tablet composition, scaled to the section height. */
+      @media (min-width: 640px) and (max-width: 1023px) {
+        html {
+          scroll-snap-type: y mandatory;
+          scroll-behavior: smooth;
+        }
+
+        body {
+          overscroll-behavior-y: none;
+        }
+
+        .scroll-block {
+          scroll-snap-align: start;
+          scroll-snap-stop: always;
+        }
+
+        header {
+          padding: 14px 24px 0;
+        }
+        #topbar {
+          max-width: none;
+          justify-content: flex-start;
+          border: 0;
+          border-radius: 0;
+          background: transparent;
+          padding: 5px 0 5px 56px;
+          font-size: 22px;
+          letter-spacing: 0.08em;
+          box-shadow: none;
+        }
+        #menu-toggle {
+          left: 0;
+          right: auto;
+          width: 40px;
+          height: 32px;
+          gap: 7px;
+        }
+        #menu-toggle .menu-line {
+          background: #c99043;
+        }
+        #topbar.block-1-active {
+          padding-left: 68px;
+          color: #c29052;
+          font-size: 22px;
+        }
+        #topbar.block-1-active #menu-toggle {
+          top: 0;
+          width: 46px;
+          height: 38px;
+          gap: 8px;
+        }
+        #topbar.block-1-active ~ #language-switcher {
+          top: 20px;
+          right: 24px;
+          width: 58px;
+          height: 86px;
+          font-size: 17px;
+        }
+        #topbar.block-2-active {
+          padding-left: 68px;
+          color: #514b40;
+          font-size: 22px;
+        }
+        #topbar.block-2-active #menu-toggle .menu-line {
+          background: #514b40;
+        }
+        #topbar.block-2-active ~ #language-switcher {
+          top: 20px;
+          right: 24px;
+          width: 58px;
+          height: 86px;
+          border-color: #746c5d;
+          font-size: 17px;
+        }
+        #block-1 {
+          height: 100dvh;
+          min-height: 100dvh;
+          padding: 0 48px;
+          background-image: url("images/home-bg1-t.webp") !important;
+          background-position: center center;
+          background-size: auto 100%;
+        }
+        #block-1 > .hero-overlay {
+          background: linear-gradient(
+            to bottom,
+            rgb(2 9 18 / 12%) 40%,
+            rgb(2 9 18 / 52%) 100%
+          );
+        }
+        #block-1 > .hero-content {
+          display: flex;
+          width: 100%;
+          max-width: none;
+          height: 100%;
+          min-height: 100%;
+          margin: 0;
+          flex-direction: column;
+          justify-content: flex-end;
+          padding-bottom: 42px;
+        }
+        #block-1 .hero-logo-reveal {
+          position: absolute;
+          top: 72px;
+          left: 0;
+          width: 210px;
+          margin: 0;
+        }
+        #block-1 h1 {
+          align-self: flex-start;
+          white-space: nowrap;
+          font-size: clamp(3.5rem, 7.5vw, 5rem);
+          line-height: 1;
+          text-align: left;
+        }
+        #block-1 h1 br {
+          display: none;
+        }
+        #block-1 .hero-copy {
+          align-self: flex-start;
+          width: calc(100vw - 48px);
+          max-width: none;
+          margin: 14px 0 0;
+          padding: 0 16px 0 0;
+          font-size: 20px;
+          line-height: 1.35;
+          text-align: left;
+        }
+        #block-1 .hero-copy br {
+          display: none;
+        }
+        #block-1 .hero-cta {
+          align-self: flex-start;
+          width: 280px;
+          margin-top: 24px;
+          padding-top: 16px;
+          padding-bottom: 16px;
+          font-size: 18px;
+        }
+        #block-2 {
+          display: block;
+          position: relative;
+          height: 100dvh;
+          min-height: 100dvh;
+          padding: 84px 16px 28px;
+        }
+        #block-2 .block-two-content {
+          display: block;
+          max-width: none;
+        }
+        #block-2 .weekly-intro {
+          text-align: left;
+        }
+        #block-2 .weekly-intro > div:first-child {
+          justify-content: flex-start;
+          gap: 8px;
+        }
+        #block-2 .weekly-intro > div:first-child img {
+          width: 22px;
+          height: 22px;
+        }
+        #block-2 .weekly-intro > div:first-child span {
+          padding-bottom: 4px;
+          font-size: 15px;
+        }
+        #block-2 .weekly-intro h2 {
+          margin-top: 14px;
+          font-size: clamp(2.7rem, 5.5vw, 4.25rem);
+          line-height: 0.98;
+        }
+        #block-2 .weekly-intro h2 br,
+        #block-2 .weekly-intro-divider {
+          display: none;
+        }
+        #block-2 .weekly-intro p {
+          margin-top: 6px;
+          font-size: clamp(2rem, 4vw, 3rem);
+        }
+        #block-2 .weekly-menu-button {
+          margin-top: 16px;
+          padding: 13px 18px;
+          font-size: 16px;
+        }
+        #block-2 .weekly-carousel {
+          width: calc(100% + 32px);
+          margin: 76px 0 0 -16px;
+          overflow-x: auto;
+          overscroll-behavior-x: contain;
+          scrollbar-width: none;
+          scroll-snap-type: x mandatory;
+          touch-action: pan-x pan-y;
+        }
+        #block-2 .weekly-carousel::-webkit-scrollbar {
+          display: none;
+        }
+        #block-2 .weekly-menu-track {
+          display: flex;
+          width: max-content;
+          gap: 12px;
+          padding: 0 max(48px, calc((100vw - 672px) / 2));
+        }
+        #block-2 .weekly-menu-image {
+          width: max(172px, calc((100vw - 105px) / 2));
+          flex: 0 0 max(172px, calc((100vw - 105px) / 2));
+          scroll-snap-align: center;
+          opacity: 1;
+          transform: none;
+          transition: filter 320ms ease;
+        }
+        #block-2 .weekly-menu-image.is-active {
+          filter: drop-shadow(0 10px 12px rgb(70 50 27 / 14%));
+        }
+        #block-2 .weekly-menu-controls {
+          display: none;
+        }
+        #block-2 .weekly-swipe-hint {
+          position: absolute;
+          right: 0;
+          bottom: 20px;
+          left: 0;
+          display: flex;
+          margin: 0;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          color: #c99043;
+          font-size: 10px;
+          letter-spacing: 0.03em;
+        }
+        #block-2 .weekly-swipe-hint::before,
+        #block-2 .weekly-swipe-hint::after {
+          width: 110px;
+          height: 1px;
+          background: #c99043;
+          content: "";
+        }
+        #topbar.block-3-active {
+          padding-left: 68px;
+          color: #c29052;
+          font-size: 22px;
+        }
+        #topbar.block-3-active #menu-toggle {
+          top: 0;
+          width: 46px;
+          height: 38px;
+          gap: 8px;
+        }
+        #topbar.block-3-active #menu-toggle .menu-line {
+          background: #c99043;
+        }
+        #topbar.block-3-active ~ #language-switcher {
+          top: 20px;
+          right: 24px;
+          width: 58px;
+          height: 86px;
+          border-color: rgb(255 255 255 / 80%);
+          font-size: 17px;
+        }
+        #block-3 {
+          height: 100dvh;
+          min-height: 100dvh;
+          padding: 0 32px;
+          background-image: url("images/home-bg3-m.webp") !important;
+          background-position: center top;
+          background-size: cover;
+        }
+        #block-3 > .private-dining-overlay {
+          background: linear-gradient(
+            to bottom,
+            rgb(2 9 18 / 5%) 42%,
+            rgb(0 0 0 / 40%) 70%,
+            rgb(0 0 0 / 70%) 100%
+          );
+        }
+        #block-3 > .private-dining-content {
+          display: flex;
+          width: 100%;
+          height: 100%;
+          max-width: none;
+          margin: 0;
+          align-items: flex-end;
+          padding-bottom: 32px;
+        }
+        #block-3 .private-dining-copy {
+          width: 100%;
+          max-width: none;
+          text-align: left;
+        }
+        #block-3 .private-dining-label {
+          justify-content: flex-start;
+          gap: 8px;
+        }
+        #block-3 .private-dining-label img {
+          width: 24px;
+          height: 24px;
+        }
+        #block-3 .private-dining-label span {
+          padding-bottom: 5px;
+          font-size: 16px;
+        }
+        #block-3 .private-dining-copy h2 {
+          margin-top: 12px;
+          font-size: 3.5rem;
+          line-height: 0.95;
+        }
+        #block-3 .private-dining-tagline {
+          margin-top: 12px;
+          font-size: 2.5rem;
+        }
+        #block-3 .private-dining-description {
+          margin-top: 20px;
+          font-size: 20px;
+          line-height: 1.35;
+        }
+        #block-3 .private-dining-button {
+          width: 300px;
+          max-width: 100%;
+          margin-top: 24px;
+          padding-top: 17px;
+          padding-bottom: 17px;
+          font-size: 18px;
+        }
+        #topbar.block-4-active {
+          padding-left: 68px;
+          color: #514b40;
+          font-size: 22px;
+        }
+        #topbar.block-4-active #menu-toggle {
+          top: 0;
+          width: 46px;
+          height: 38px;
+          gap: 8px;
+        }
+        #topbar.block-4-active #menu-toggle .menu-line {
+          background: #514b40;
+        }
+        #topbar.block-4-active ~ #language-switcher {
+          top: 20px;
+          right: 24px;
+          width: 58px;
+          height: 86px;
+          border-color: #746c5d;
+          font-size: 17px;
+        }
+        #block-4 {
+          display: block;
+          height: 100dvh;
+          min-height: 100dvh;
+          padding: 84px 24px 0;
+        }
+        #block-4 .block-four-content {
+          display: block;
+          max-width: none;
+        }
+        #block-4 .catering-copy {
+          text-align: left;
+        }
+        #block-4 .catering-label {
+          justify-content: flex-start;
+          gap: 8px;
+        }
+        #block-4 .catering-label img {
+          width: 24px;
+          height: 24px;
+        }
+        #block-4 .catering-label span {
+          padding-bottom: 4px;
+          font-size: 16px;
+        }
+        #block-4 .catering-title {
+          margin-top: 14px;
+          font-size: clamp(3rem, 5.5vw, 4.25rem);
+          line-height: 1.08;
+        }
+        #block-4 .catering-title br {
+          display: none;
+        }
+        #block-4 .catering-tagline {
+          margin-top: 6px;
+          font-size: 2.5rem;
+        }
+        #block-4 .catering-divider,
+        #block-4 .catering-description {
+          display: none;
+        }
+        #block-4 .catering-button {
+          width: 280px;
+          margin-top: 20px;
+          padding: 14px 18px;
+          font-size: 16px;
+        }
+        #block-4 .catering-image {
+          display: block;
+          width: 100%;
+          max-height: none;
+          margin-top: 72px;
+          border-radius: 6px;
+          content: url("images/home-catering-t.webp");
+        }
+        #topbar.block-5-active {
+          padding-left: 68px;
+          color: #c29052;
+          font-size: 22px;
+        }
+        #topbar.block-5-active #menu-toggle {
+          top: 0;
+          width: 46px;
+          height: 38px;
+          gap: 8px;
+        }
+        #topbar.block-5-active #menu-toggle .menu-line {
+          background: #c99043;
+        }
+        #topbar.block-5-active ~ #language-switcher {
+          top: 20px;
+          right: 24px;
+          width: 58px;
+          height: 86px;
+          border-color: rgb(255 255 255 / 80%);
+          font-size: 17px;
+        }
+        #block-5 {
+          height: 100dvh;
+          min-height: 100dvh;
+          padding: 0 32px;
+          background-image: url("images/home-bg5-m.webp") !important;
+          background-position: center top;
+          background-size: cover;
+        }
+        #block-5 > .story-overlay {
+          background: linear-gradient(
+            to bottom,
+            rgb(2 9 18 / 4%) 40%,
+            rgb(0 0 0 / 34%) 66%,
+            rgb(0 0 0 / 72%) 100%
+          );
+        }
+        #block-5 > .story-content {
+          display: flex;
+          width: 100%;
+          height: 100%;
+          max-width: none;
+          margin: 0;
+          align-items: flex-end;
+          padding-bottom: 32px;
+        }
+        #block-5 .story-copy {
+          width: 100%;
+          max-width: none;
+          text-align: left;
+        }
+        #block-5 .story-label {
+          justify-content: flex-start;
+          gap: 8px;
+        }
+        #block-5 .story-label img {
+          width: 24px;
+          height: 24px;
+        }
+        #block-5 .story-label span {
+          padding-bottom: 5px;
+          font-size: 16px;
+        }
+        #block-5 .story-title {
+          margin-top: 12px;
+          white-space: nowrap;
+          font-size: 3.5rem;
+          line-height: 1;
+        }
+        #block-5 .story-tagline {
+          margin-top: 4px;
+          font-size: 2.5rem;
+          line-height: 1;
+          font-style: italic;
+        }
+        #block-5 .story-divider {
+          display: none;
+        }
+        #block-5 .story-body {
+          margin-top: 14px;
+          font-size: 18px;
+          line-height: 1.35;
+        }
+        #block-5 .story-body > p + p {
+          margin-top: 10px;
+        }
+        #block-5 .story-button {
+          width: 280px;
+          max-width: 100%;
+          margin-top: 16px;
+          padding-top: 16px;
+          padding-bottom: 16px;
+          font-size: 18px;
+        }
+        #topbar.block-6-active {
+          padding-left: 68px;
+          color: #514b40;
+          font-size: 22px;
+        }
+        #topbar.block-6-active #menu-toggle {
+          top: 0;
+          width: 46px;
+          height: 38px;
+          gap: 8px;
+        }
+        #topbar.block-6-active #menu-toggle .menu-line {
+          background: #514b40;
+        }
+        #topbar.block-6-active ~ #language-switcher {
+          top: 20px;
+          right: 24px;
+          width: 58px;
+          height: 86px;
+          border-color: #746c5d;
+          font-size: 17px;
+        }
+        #block-6 {
+          display: block;
+          height: 100dvh;
+          min-height: 100dvh;
+          padding: 102px 40px 0;
+          background-image: url("images/home-bg6-t.webp") !important;
+          background-position: center center;
+          background-size: cover;
+          background-repeat: no-repeat;
+        }
+        #block-6 .contact-content {
+          display: block;
+          height: auto;
+          max-width: none;
+          padding: 0;
+        }
+        #block-6 .contact-label {
+          gap: 8px;
+        }
+        #block-6 .contact-label img {
+          width: 24px;
+          height: 24px;
+        }
+        #block-6 .contact-label span {
+          padding-bottom: 4px;
+          font-size: 16px;
+        }
+        #block-6 .contact-title {
+          margin-top: 8px;
+          font-size: 3rem;
+          line-height: 1;
+        }
+        #block-6 .contact-divider {
+          display: none;
+        }
+        #block-6 .contact-subtitle {
+          margin-top: 8px;
+          font-size: 20px;
+          line-height: 1.2;
+        }
+        #block-6 .contact-whatsapp-button {
+          width: 280px;
+          min-height: 50px;
+          margin-top: 12px;
+          padding: 8px 12px;
+          font-size: 16px;
+        }
+        #block-6 .contact-whatsapp-button img {
+          width: 22px;
+          height: 22px;
+          margin-right: 8px;
+        }
+        #block-6 .contact-whatsapp-button span {
+          margin-left: 8px;
+        }
+        #block-6 .contact-list {
+          display: block;
+          width: 100%;
+          margin: 32px 0 0;
+          overflow: hidden;
+          border: 2px solid #e5ae6c;
+          border-radius: 6px;
+        }
+        #block-6 .contact-item {
+          display: grid;
+          min-height: 116px;
+          grid-template-columns: 74px minmax(0, 1fr);
+          grid-template-rows: 1fr 1fr;
+          padding: 10px 16px;
+          text-align: left;
+        }
+        #block-6 .contact-item:nth-child(3) {
+          align-content: center;
+          grid-template-rows: auto auto;
+          row-gap: 4px;
+        }
+        #block-6 .contact-item:nth-child(3) h3,
+        #block-6 .contact-item:nth-child(3) p {
+          align-self: auto;
+        }
+        #block-6 .contact-item + .contact-item {
+          border-top: 2px solid #e5ae6c;
+        }
+        #block-6 .contact-item > img:first-child {
+          width: 56px;
+          height: 56px;
+          margin: 0;
+          grid-column: 1;
+          grid-row: 1 / 3;
+          align-self: center;
+        }
+        #block-6 .contact-item h3 {
+          margin: 0;
+          align-self: end;
+          font-size: 20px;
+          line-height: 1.1;
+        }
+        #block-6 .contact-item > img:nth-of-type(2) {
+          display: none;
+        }
+        #block-6 .contact-item p {
+          align-self: start;
+          font-size: 18px;
+          line-height: 1.2;
+        }
+      }
+      /* Block 1 has a dedicated portrait composition on phones. */
+      @media (max-width: 639px) {
+        html {
+          scroll-snap-type: y mandatory;
+        }
+
+        #language-switcher {
+          display: none;
+        }
+
+        .scroll-block {
+          scroll-snap-align: start;
+          scroll-snap-stop: always;
+        }
+
+        header {
+          padding: 8px 14px 0;
+        }
+        #topbar {
+          max-width: none;
+          justify-content: flex-start;
+          border: 0;
+          border-radius: 0;
+          background: transparent;
+          padding: 3px 0 3px 37px;
+          font-size: 12px;
+          letter-spacing: 0.08em;
+          box-shadow: none;
+        }
+        #menu-toggle {
+          left: 0;
+          right: auto;
+          width: 24px;
+          height: 22px;
+          gap: 5px;
+        }
+        #menu-toggle .menu-line {
+          background: #c99043;
+        }
+        #topbar.block-1-active {
+          padding-left: 50px;
+          color: #c29052;
+          font-size: 17.42px;
+        }
+        #topbar.block-1-active #menu-toggle {
+          top: 0;
+          width: 34px;
+          height: 31px;
+          gap: 7px;
+        }
+        #topbar.block-1-active ~ #language-switcher {
+          top: 18px;
+          right: 14px;
+          width: 46px;
+          height: 74px;
+          font-size: 15px;
+        }
+        #language-switcher {
+          top: 10px;
+          right: 5px;
+          width: 38px;
+          height: 62px;
+          border-width: 1px;
+          border-radius: 4px;
+          font-size: 12px;
+        }
+        #block-1 {
+          background-image: url("images/home-bg1-m.webp") !important;
+          background-position: center top;
+          padding: 0 20px;
+        }
+        #block-1 > .hero-overlay {
+          background: linear-gradient(
+            to bottom,
+            rgb(2 9 18 / 12%) 40%,
+            rgb(2 9 18 / 52%) 100%
+          );
+        }
+        #block-1 > .hero-content {
+          display: flex;
+          width: 100%;
+          max-width: none;
+          min-height: 100vh;
+          margin: 0;
+          flex-direction: column;
+          justify-content: flex-end;
+          padding-bottom: 20px;
+        }
+        #block-1 .hero-logo-reveal {
+          display: none;
+        }
+        #block-1 .hero-logo-reveal {
+          position: absolute;
+          top: 43px;
+          left: 0;
+          width: 168px;
+          margin: 0;
+        }
+        #block-1 h1 {
+          align-self: flex-start;
+          white-space: nowrap;
+          font-size: 2.184rem;
+          line-height: 1;
+          text-align: left;
+        }
+        #block-1 .hero-copy {
+          align-self: flex-start;
+          margin-top: 10px;
+          width: calc(100vw - 20px);
+          max-width: none;
+          margin-left: 0;
+          margin-right: 0;
+          padding: 0 12px 0 0;
+          font-size: 16px;
+          line-height: 1.35;
+          text-align: left;
+        }
+        #block-1 .hero-copy br {
+          display: none;
+        }
+        #topbar.block-2-active {
+          padding-left: 54px;
+          color: #514b40;
+          font-size: 18px;
+        }
+        #topbar.block-1-active > [data-i18n="topbar"],
+        #topbar.block-2-active > [data-i18n="topbar"],
+        #topbar.block-3-active > [data-i18n="topbar"],
+        #topbar.block-4-active > [data-i18n="topbar"],
+        #topbar.block-5-active > [data-i18n="topbar"],
+        #topbar.block-6-active > [data-i18n="topbar"] {
+          position: relative;
+          top: 3px;
+        }
+        #topbar.block-2-active #menu-toggle {
+          top: 0;
+          width: 36px;
+          height: 33px;
+          gap: 7px;
+        }
+        #topbar.block-2-active #menu-toggle .menu-line {
+          background: #514b40;
+        }
+        #topbar.block-2-active ~ #language-switcher {
+          top: 18px;
+          right: 14px;
+          width: 46px;
+          height: 74px;
+          border-color: #746c5d;
+          font-size: 15px;
+        }
+        #block-2 {
+          display: block;
+          position: relative;
+          height: 100dvh;
+          min-height: 100dvh;
+          padding: 82px 20px 28px;
+        }
+        #block-2 .block-two-content {
+          display: block;
+          max-width: none;
+        }
+        #block-2 .weekly-intro {
+          text-align: left;
+        }
+        #block-2 .weekly-intro > div:first-child {
+          justify-content: flex-start;
+        }
+        #block-2 .weekly-intro > div:first-child img {
+          width: 20px;
+          height: 20px;
+        }
+        #block-2 .weekly-intro > div:first-child span {
+          padding-bottom: 3px;
+          font-size: 12px;
+        }
+        #block-2 .weekly-intro h2 {
+          margin-top: 10px;
+          font-size: 2.4rem;
+          line-height: 1;
+        }
+        #block-2 .weekly-intro h2 br,
+        #block-2 .weekly-intro-divider {
+          display: none;
+        }
+        #block-2 .weekly-intro p {
+          margin-top: 3px;
+          font-size: 1.75rem;
+        }
+        #block-2 .weekly-menu-button {
+          margin-top: 12px;
+          padding: 10px 16px;
+          font-size: 14px;
+        }
+        #block-2 .weekly-carousel {
+          width: 100vw;
+          margin: 56px 0 0 -20px;
+          overflow-x: auto;
+          overscroll-behavior-x: contain;
+          scrollbar-width: none;
+          touch-action: pan-x pan-y;
+        }
+        #block-2 .weekly-carousel::-webkit-scrollbar {
+          display: none;
+        }
+        #block-2 .weekly-menu-track {
+          display: flex;
+          width: max-content;
+          gap: 9px;
+          padding: 0 calc((100vw - 205px) / 2);
+        }
+        #block-2 .weekly-menu-image {
+          width: 205px;
+          flex: 0 0 205px;
+          border-radius: 8px;
+          scroll-snap-align: center;
+          opacity: 0.78;
+          transform: scale(0.8333);
+          transition:
+            transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 320ms ease,
+            filter 420ms ease;
+        }
+        #block-2 .weekly-menu-image.is-active {
+          z-index: 1;
+          opacity: 1;
+          filter: drop-shadow(0 10px 12px rgb(70 50 27 / 14%));
+          transform: scale(1);
+        }
+        #block-2 .weekly-carousel {
+          scroll-snap-type: x mandatory;
+        }
+        #block-2 .weekly-menu-controls {
+          display: none;
+        }
+        #block-2 .weekly-swipe-hint {
+          position: absolute;
+          right: 0;
+          bottom: 20px;
+          left: 0;
+          display: flex;
+          margin: 0;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          color: #c99043;
+          font-size: 10px;
+          letter-spacing: 0.03em;
+        }
+        #block-2 .weekly-swipe-hint::before,
+        #block-2 .weekly-swipe-hint::after {
+          width: 76px;
+          height: 1px;
+          background: #c99043;
+          content: "";
+        }
+        #topbar.block-3-active {
+          padding-left: 54px;
+          color: #c29052;
+          font-size: 18px;
+        }
+        #topbar.block-3-active #menu-toggle {
+          top: 0;
+          width: 36px;
+          height: 33px;
+          gap: 7px;
+        }
+        #topbar.block-3-active #menu-toggle .menu-line {
+          background: #c99043;
+        }
+        #topbar.block-3-active ~ #language-switcher {
+          top: 18px;
+          right: 14px;
+          width: 46px;
+          height: 74px;
+          border-color: rgb(255 255 255 / 80%);
+          font-size: 15px;
+        }
+        #block-3 {
+          height: 100dvh;
+          min-height: 100dvh;
+          padding: 0 20px;
+          background-image: url("images/home-bg3-m.webp") !important;
+          background-position: center top;
+        }
+        #block-3 > .private-dining-overlay {
+          background: linear-gradient(
+            to bottom,
+            rgb(2 9 18 / 5%) 42%,
+            rgb(0 0 0 / 40%) 70%,
+            rgb(0 0 0 / 70%) 100%
+          );
+        }
+        #block-3 > .private-dining-content {
+          display: flex;
+          width: 100%;
+          height: 100%;
+          max-width: none;
+          margin: 0;
+          align-items: flex-end;
+          padding-bottom: 20px;
+        }
+        #block-3 .private-dining-copy {
+          width: 100%;
+          max-width: none;
+          text-align: left;
+        }
+        #block-3 .private-dining-label {
+          justify-content: flex-start;
+          gap: 7px;
+        }
+        #block-3 .private-dining-label img {
+          width: 20px;
+          height: 20px;
+        }
+        #block-3 .private-dining-label span {
+          padding-bottom: 4px;
+          font-size: 14px;
+        }
+        #block-3 .private-dining-copy h2 {
+          margin-top: 10px;
+          font-size: 2.184rem;
+          line-height: 0.95;
+          white-space: nowrap;
+        }
+        #block-3 .private-dining-tagline {
+          margin-top: 10px;
+          font-size: 2.184rem;
+        }
+        #block-3 .private-dining-description {
+          margin-top: 16px;
+          font-size: 16px;
+          line-height: 1.35;
+        }
+        #block-3 .private-dining-button {
+          width: 265px;
+          max-width: 100%;
+          margin-top: 20px;
+          padding-top: 16px;
+          padding-bottom: 16px;
+          font-size: 16px;
+        }
+        #topbar.block-4-active {
+          padding-left: 54px;
+          color: #514b40;
+          font-size: 18px;
+        }
+        #topbar.block-4-active #menu-toggle {
+          top: 0;
+          width: 36px;
+          height: 33px;
+          gap: 7px;
+        }
+        #topbar.block-4-active #menu-toggle .menu-line {
+          background: #514b40;
+        }
+        #topbar.block-4-active ~ #language-switcher {
+          top: 18px;
+          right: 14px;
+          width: 46px;
+          height: 74px;
+          border-color: #746c5d;
+          font-size: 15px;
+        }
+        #block-4 {
+          display: block;
+          height: 100dvh;
+          min-height: 100dvh;
+          padding: 86px 24px 0;
+        }
+        #block-4 .block-four-content {
+          display: block;
+          max-width: none;
+        }
+        #block-4 .catering-copy {
+          text-align: left;
+        }
+        #block-4 .catering-label {
+          justify-content: flex-start;
+          gap: 7px;
+        }
+        #block-4 .catering-label img {
+          width: 20px;
+          height: 20px;
+        }
+        #block-4 .catering-label span {
+          padding-bottom: 3px;
+          font-size: 14px;
+        }
+        #block-4 .catering-title {
+          margin-top: 10px;
+          font-size: 2.25rem;
+          line-height: 1.18;
+        }
+        #block-4 .catering-tagline {
+          margin-top: 3px;
+          font-size: 1.875rem;
+        }
+        #block-4 .catering-divider,
+        #block-4 .catering-description {
+          display: none;
+        }
+        #block-4 .catering-button {
+          width: 224px;
+          margin-top: 18px;
+          padding: 11px 16px;
+          font-size: 14px;
+        }
+        #block-4 .catering-image {
+          display: block;
+          width: 100%;
+          max-height: none;
+          margin-top: 75px;
+          border-radius: 6px;
+        }
+        #topbar.block-5-active {
+          padding-left: 54px;
+          color: #c29052;
+          font-size: 18px;
+        }
+        #topbar.block-5-active #menu-toggle {
+          top: 0;
+          width: 36px;
+          height: 33px;
+          gap: 7px;
+        }
+        #topbar.block-5-active #menu-toggle .menu-line {
+          background: #c99043;
+        }
+        #topbar.block-5-active ~ #language-switcher {
+          top: 18px;
+          right: 14px;
+          width: 46px;
+          height: 74px;
+          border-color: rgb(255 255 255 / 80%);
+          font-size: 15px;
+        }
+        #block-5 {
+          height: 100dvh;
+          min-height: 100dvh;
+          padding: 0 20px;
+          background-image: url("images/home-bg5-m.webp") !important;
+          background-position: center top;
+        }
+        #block-5 > .story-overlay {
+          background: linear-gradient(
+            to bottom,
+            rgb(2 9 18 / 4%) 40%,
+            rgb(0 0 0 / 34%) 66%,
+            rgb(0 0 0 / 72%) 100%
+          );
+        }
+        #block-5 > .story-content {
+          display: flex;
+          width: 100%;
+          height: 100%;
+          max-width: none;
+          margin: 0;
+          align-items: flex-end;
+          padding-bottom: 20px;
+        }
+        #block-5 .story-copy {
+          width: 100%;
+          max-width: none;
+          text-align: left;
+        }
+        #block-5 .story-label {
+          justify-content: flex-start;
+          gap: 7px;
+        }
+        #block-5 .story-label img {
+          width: 20px;
+          height: 20px;
+        }
+        #block-5 .story-label span {
+          padding-bottom: 4px;
+          font-size: 14px;
+        }
+        #block-5 .story-title {
+          margin-top: 8px;
+          white-space: nowrap;
+          font-size: 2.184rem;
+          line-height: 1;
+        }
+        #block-5 .story-tagline {
+          margin-top: 2px;
+          font-size: 2.184rem;
+          line-height: 1;
+          font-style: italic;
+        }
+        #block-5 .story-divider {
+          display: none;
+        }
+        #block-5 .story-body {
+          margin-top: 10px;
+          font-size: 14px;
+          line-height: 1.35;
+        }
+        #block-5 .story-body > p + p {
+          margin-top: 8px;
+        }
+        #block-5 .story-button {
+          width: 253px;
+          max-width: 100%;
+          margin-top: 10px;
+          padding-top: 15px;
+          padding-bottom: 15px;
+          font-size: 16px;
+        }
+        #topbar.block-6-active {
+          padding-left: 54px;
+          color: #514b40;
+          font-size: 18px;
+        }
+        #topbar.block-6-active #menu-toggle {
+          top: 0;
+          width: 36px;
+          height: 33px;
+          gap: 7px;
+        }
+        #topbar.block-6-active #menu-toggle .menu-line {
+          background: #514b40;
+        }
+        #topbar.block-6-active ~ #language-switcher {
+          top: 18px;
+          right: 14px;
+          width: 46px;
+          height: 74px;
+          border-color: #746c5d;
+          font-size: 15px;
+        }
+        #block-6 {
+          display: block;
+          height: 100dvh;
+          min-height: 100dvh;
+          padding: 102px 28px 0;
+          background-image: url("images/home-bg6-m.webp") !important;
+          background-position: center center;
+          background-size: cover;
+          background-repeat: no-repeat;
+        }
+        #block-6 .contact-content {
+          display: block;
+          height: auto;
+          max-width: none;
+          padding: 0;
+        }
+        #block-6 .contact-label {
+          gap: 7px;
+        }
+        #block-6 .contact-label img {
+          width: 18px;
+          height: 18px;
+        }
+        #block-6 .contact-label span {
+          padding-bottom: 3px;
+          font-size: 12px;
+        }
+        #block-6 .contact-title {
+          margin-top: 4px;
+          font-size: 2.25rem;
+          line-height: 1;
+        }
+        #block-6 .contact-divider {
+          display: none;
+        }
+        #block-6 .contact-subtitle {
+          margin-top: 4px;
+          font-size: 16.8px;
+          line-height: 1.2;
+        }
+        #block-6 .contact-whatsapp-button {
+          width: 220px;
+          min-height: 40px;
+          margin-top: 8px;
+          padding: 6px 8px;
+          font-size: 13px;
+        }
+        #block-6 .contact-whatsapp-button img {
+          width: 18px;
+          height: 18px;
+          margin-right: 6px;
+        }
+        #block-6 .contact-whatsapp-button span {
+          margin-left: 6px;
+        }
+        #block-6 .contact-list {
+          display: block;
+          width: 100%;
+          margin: 26px 0 0;
+          overflow: hidden;
+          border: 1px solid #ead5bb;
+          border-radius: 6px;
+        }
+        #block-6 .contact-item {
+          display: grid;
+          min-height: 95px;
+          grid-template-columns: 58px minmax(0, 1fr);
+          grid-template-rows: 1fr 1fr;
+          padding: 8px 12px;
+          text-align: left;
+        }
+        #block-6 .contact-item:nth-child(3) {
+          align-content: center;
+          grid-template-rows: auto auto;
+          row-gap: 2px;
+        }
+        #block-6 .contact-item:nth-child(3) h3,
+        #block-6 .contact-item:nth-child(3) p {
+          align-self: auto;
+        }
+        #block-6 .contact-item + .contact-item {
+          border-top: 1px solid #ead5bb;
+        }
+        #block-6 .contact-item > img:first-child {
+          width: 44px;
+          height: 44px;
+          margin: 0;
+          grid-column: 1;
+          grid-row: 1 / 3;
+          align-self: center;
+        }
+        #block-6 .contact-item h3 {
+          margin: 0;
+          align-self: end;
+          font-size: 18px;
+          line-height: 1.1;
+        }
+        #block-6 .contact-item > img:nth-of-type(2) {
+          display: none;
+        }
+        #block-6 .contact-item p {
+          align-self: start;
+          font-size: 16px;
+          line-height: 1.2;
+        }
+        #block-1 .hero-cta {
+          align-self: flex-start;
+          width: max-content;
+          min-width: 0;
+          max-width: 100%;
+          white-space: nowrap;
+          margin-top: 20px;
+          padding-top: 14px;
+          padding-bottom: 14px;
+          font-size: 16px;
+        }
+        #site-menu {
+          padding: 0;
+          background: rgb(2 10 18 / 70%);
+        }
+        body.menu-open {
+          overflow: hidden;
+        }
+        @keyframes mobile-menu-slide-in {
+          from {
+            opacity: 0;
+            transform: translateX(-28px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+        #site-menu > div {
+          height: 100%;
+          width: min(82vw, 300px);
+          max-width: none;
+          margin: 0;
+          background: #f7e9da;
+          padding: 24px 18px 20px;
+          box-shadow: 12px 0 30px rgb(0 0 0 / 28%);
+        }
+        #site-menu:not(.hidden) > div {
+          animation: mobile-menu-slide-in 320ms cubic-bezier(0.22, 1, 0.36, 1)
+            both;
+        }
+        #site-menu > div > div:first-child {
+          display: none;
+        }
+        #site-menu > div > div:nth-child(2) {
+          margin-top: 0;
+          border-radius: 0;
+          background: transparent;
+        }
+        #site-menu .mobile-menu-logo {
+          display: block;
+          width: 112px;
+          height: auto;
+          margin: 0 auto 18px;
+        }
+        #site-menu nav[aria-label="Main navigation"] {
+          align-items: flex-start;
+          gap: 0;
+          padding: 4px 0 12px;
+          color: #484135;
+          font-size: 17px;
+          letter-spacing: 0.02em;
+        }
+        #site-menu nav[aria-label="Main navigation"] a {
+          display: flex;
+          min-height: 52px;
+          width: 100%;
+          align-items: center;
+          padding: 0 12px;
+          border-bottom: 1px solid #e4d5c3;
+          transition:
+            background-color 180ms ease,
+            color 180ms ease,
+            padding 180ms ease;
+          -webkit-tap-highlight-color: transparent;
+        }
+        #site-menu nav[aria-label="Main navigation"] a::after {
+          margin-left: auto;
+          color: #c29052;
+          content: "\2192";
+        }
+        #site-menu nav[aria-label="Main navigation"] a:active,
+        #site-menu nav[aria-label="Main navigation"] a:focus-visible {
+          padding-left: 18px;
+          background: #efe0ce;
+          color: #a56f36;
+          outline: none;
+        }
+        #site-menu nav[aria-label="Social media"] {
+          align-items: flex-start;
+          gap: 0;
+          padding: 14px 12px 16px;
+          color: #786e60;
+          font-size: 13px;
+          letter-spacing: 0.06em;
+        }
+        #site-menu nav[aria-label="Social media"] a {
+          display: flex;
+          min-height: 44px;
+          width: 100%;
+          align-items: center;
+          -webkit-tap-highlight-color: transparent;
+        }
+        #site-menu nav[aria-label="Social media"] a:active,
+        #site-menu nav[aria-label="Social media"] a:focus-visible {
+          color: #c29052;
+          outline: none;
+        }
+        #site-menu .menu-footer {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 14px 12px 16px;
+        }
+        #site-menu .menu-footer .site-menu-social {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          padding: 0;
+        }
+        #site-menu .menu-footer .site-menu-social a {
+          display: grid;
+          width: 40px;
+          height: 40px;
+          min-height: 40px;
+          place-items: center;
+          border: 0;
+          border-radius: 0;
+        }
+        #site-menu .menu-footer .site-menu-social img {
+          width: 23px;
+          height: 23px;
+          object-fit: contain;
+        }
+        #site-menu .menu-language-switcher {
+          display: flex;
+          width: 92px;
+          height: 32px;
+          overflow: hidden;
+          border: 1px solid #d6c4a8;
+          border-radius: 10px;
+          color: #ad9777;
+        }
+        #site-menu .menu-language-button {
+          flex: 1;
+          background: transparent;
+          font-size: 13px;
+          color: #777;
+          transition: background-color 160ms ease, color 160ms ease;
+        }
+        #site-menu .menu-language-button + .menu-language-button {
+          border-left: 1px solid #d6c4a8;
+        }
+        #site-menu .menu-language-button[aria-pressed="true"] {
+          background: #c99043;
+          color: white;
+        }
+        #site-menu .menu-language-button[aria-pressed="false"] {
+          background: #f1eee9;
+          color: #777;
+        }
+        #site-menu #menu-image {
+          display: none;
+        }
+
+        #topbar,
+        #topbar[class*="block-"] {
+          padding-left: 50px;
+          font-size: 17.42px;
+        }
+
+        #topbar #menu-toggle,
+        #topbar[class*="block-"] #menu-toggle {
+          top: 0;
+          left: 0;
+          right: auto;
+          width: 34px;
+          height: 31px;
+          gap: 7px;
+          justify-content: center;
+          padding: 0;
+        }
+
+        #topbar #menu-toggle .menu-line {
+          width: 34px;
+        }
+
+        #block-1,
+        #block-2,
+        #block-3,
+        #block-4,
+        #block-5,
+        #block-6 {
+          height: 100dvh;
+          min-height: 100dvh;
+        }
+
+        #block-1 > .hero-content {
+          min-height: 100dvh;
+        }
+
+        #block-1 {
+          height: 100svh;
+          min-height: 100svh;
+        }
+
+        #block-1 > .hero-content {
+          min-height: 100svh;
+        }
+      }
+      @media (max-width: 639px) and (max-height: 799px) {
+        #block-2 .weekly-intro h2 {
+          font-size: 1.8rem;
+        }
+
+        #block-2 .weekly-intro p {
+          font-size: 1.3125rem;
+        }
+
+        #block-2 .weekly-swipe-hint {
+          display: none;
+        }
+
+        #block-4 .catering-title {
+          font-size: 1.6875rem;
+        }
+
+        #block-4 .catering-tagline {
+          font-size: 1.40625rem;
+        }
+      }
+      @media (max-width: 639px) and (max-height: 699px) {
+        #block-4 .catering-image {
+          width: 100%;
+          max-width: none;
+          margin-right: 0;
+          margin-left: 0;
+          content: url("images/home-catering-small.webp");
+        }
+      }
+      /* Contact block refresh */
+      #block-6 .contact-list-legacy {
+        display: none !important;
+      }
+
+      #block-6 .contact-list-new {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: min(100%, 760px);
+        margin: 56px auto 48px;
+        overflow: hidden;
+        border: 1px solid rgba(191, 137, 73, 0.35);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.22);
+        box-shadow: 0 8px 20px rgba(130, 89, 39, 0.08);
+      }
+
+      #block-6 .contact-list-new .contact-item {
+        display: grid;
+        grid-template-columns: 68px minmax(0, 1fr) 24px;
+        min-height: 142px;
+        align-items: center;
+        gap: 18px;
+        padding: 22px 28px;
+        color: #29271f;
+        text-align: left;
+      }
+
+      #block-6 .contact-list-new .contact-item:nth-child(even) {
+        border-left: 1px solid rgba(191, 137, 73, 0.28);
+      }
+
+      #block-6 .contact-list-new .contact-item:nth-child(n + 3) {
+        border-top: 1px solid rgba(191, 137, 73, 0.28);
+      }
+
+      #block-6 .contact-row-icon,
+      #block-6 .contact-row-icon svg {
+        display: block;
+        width: 64px;
+        height: 64px;
+        object-fit: contain;
+      }
+
+      #block-6 .contact-row-icon svg {
+        fill: none;
+        stroke: #bf8949;
+        stroke-width: 1.5;
+      }
+
+      #block-6 .contact-phone-icon svg path,
+      #block-6 .contact-email-icon svg path {
+        fill: #bf8949;
+        stroke: none;
+      }
+
+      #block-6 .contact-row-copy {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      #block-6 .contact-row-title {
+        color: #bf8949;
+        font-size: 1.15rem;
+        line-height: 1.1;
+      }
+
+      #block-6 .contact-row-value {
+        color: #29271f;
+        font-size: 1.05rem;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+      }
+
+      #block-6 .contact-row-arrow {
+        color: #bf8949;
+        font-family: Arial, sans-serif;
+        font-size: 2.5rem;
+        font-weight: 300;
+        line-height: 1;
+      }
+
+      #block-6 .contact-whatsapp-button {
+        display: grid;
+        grid-template-columns: 76px minmax(0, 1fr) 52px;
+        width: min(100%, 630px);
+        height: auto;
+        min-height: 116px;
+        margin-top: 34px;
+        padding: 18px 28px;
+        gap: 20px;
+      }
+
+      #block-6 .whatsapp-icon-circle {
+        display: grid;
+        width: 76px;
+        height: 76px;
+        place-items: center;
+        border-radius: 999px;
+        background: #fffaf3;
+      }
+
+      #block-6 .whatsapp-icon-circle img {
+        width: 52px;
+        height: 52px;
+        margin: 0;
+        filter: brightness(0) saturate(100%) invert(58%) sepia(33%) saturate(791%)
+          hue-rotate(357deg) brightness(90%) contrast(90%);
+      }
+
+      #block-6 .whatsapp-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        text-align: left;
+      }
+
+      #block-6 .whatsapp-title {
+        font-family: Georgia, serif;
+        font-size: 1.8rem;
+        line-height: 1.1;
+      }
+
+      #block-6 .whatsapp-number {
+        font-size: 1.4rem;
+        line-height: 1.1;
+      }
+
+      #block-6 .whatsapp-arrow-circle {
+        display: grid;
+        width: 52px;
+        height: 52px;
+        place-items: center;
+        border: 1.5px solid #fffaf3;
+        border-radius: 999px;
+        font-family: Arial, sans-serif;
+        font-size: 2rem;
+        line-height: 1;
+      }
+
+      @media (min-width: 1024px) {
+        #block-6 .contact-list-new {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        #block-6 .contact-list-new .contact-item:nth-child(even) {
+          border-left: 1px solid rgba(191, 137, 73, 0.28);
+        }
+
+        #block-6 .contact-list-new .contact-item:nth-child(n + 3) {
+          border-top: 0;
+        }
+
+        #block-6 .contact-list-new .contact-item + .contact-item {
+          border-left: 1px solid rgba(191, 137, 73, 0.28);
+        }
+      }
+
+      @media (max-width: 639px) {
+        #block-6 .contact-title {
+          margin-top: 18px;
+          font-size: 2.25rem;
+          line-height: 1;
+        }
+
+        #block-6 .contact-subtitle {
+          margin-top: 12px;
+        }
+
+        #block-6 .contact-whatsapp-button {
+          grid-template-columns: 64px minmax(0, 1fr) 40px;
+          width: calc(100% - 24px);
+          min-height: 94px;
+          margin-top: 28px;
+          padding: 12px 14px;
+          gap: 12px;
+          border-radius: 15px;
+        }
+
+        #block-6 .whatsapp-icon-circle {
+          width: 64px;
+          height: 64px;
+        }
+
+        #block-6 .whatsapp-icon-circle img {
+          width: 44px;
+          height: 44px;
+        }
+
+        #block-6 .whatsapp-title {
+          font-size: 1.25rem;
+        }
+
+        #block-6 .whatsapp-number {
+          font-size: 1.05rem;
+        }
+
+        #block-6 .whatsapp-arrow-circle {
+          width: 40px;
+          height: 40px;
+          font-size: 1.65rem;
+        }
+
+        #block-6 .contact-list-new {
+          display: block;
+          width: 100%;
+          margin: 38px 0 0;
+          border-radius: 15px;
+          border-color: rgba(191, 137, 73, 0.3);
+        }
+
+        #block-6 .contact-list-new .contact-item,
+        #block-6 .contact-list-new .contact-item:nth-child(even),
+        #block-6 .contact-list-new .contact-item:nth-child(n + 3) {
+          display: grid;
+          grid-template-columns: 54px minmax(0, 1fr) 22px;
+          min-height: 88px;
+          gap: 12px;
+          padding: 13px 14px;
+          border-top: 0;
+          border-left: 0;
+        }
+
+        #block-6 .contact-list-new .contact-item + .contact-item {
+          border-top: 1px solid rgba(191, 137, 73, 0.28);
+        }
+
+        #block-6 .contact-row-icon,
+        #block-6 .contact-row-icon svg {
+          width: 54px;
+          height: 54px;
+        }
+
+        #block-6 .contact-row-copy {
+          gap: 3px;
+        }
+
+        #block-6 .contact-row-title {
+          font-size: 1rem;
+        }
+
+        #block-6 .contact-row-value {
+          font-size: 0.95rem;
+        }
+
+        #block-6 .contact-row-arrow {
+          font-size: 2.2rem;
+        }
+      }
+
+      /* Keep the contact details as one readable list at every breakpoint. */
+      #block-6 .contact-content {
+        justify-content: flex-start;
+      }
+
+      #block-6 .contact-list-new {
+        grid-template-columns: 1fr;
+      }
+
+      #block-6 .contact-list-new .contact-item,
+      #block-6 .contact-list-new .contact-item:nth-child(even),
+      #block-6 .contact-list-new .contact-item:nth-child(n + 3) {
+        border-top: 0;
+        border-left: 0;
+      }
+
+      #block-6 .contact-list-new .contact-item + .contact-item {
+        border-top: 1px solid rgba(191, 137, 73, 0.28);
+      }
+
+      @media (max-width: 1023px) {
+        #block-4 .catering-description {
+          display: block;
+          max-width: 320px;
+          margin-top: 16px;
+          font-size: 0.95rem;
+          line-height: 1.35;
+        }
+
+        #block-4 .catering-button {
+          width: max-content;
+          min-width: 0;
+          margin-top: 12px;
+          padding: 11px 18px;
+          white-space: nowrap;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-ink font-sans">
+    <header
+      class="pointer-events-none fixed inset-x-0 top-0 z-30 px-5 pt-5 sm:px-8"
+    >
+      <div
+        id="topbar"
+        class="relative mx-auto flex max-w-[600px] items-center justify-center rounded-[10px] border border-white/10 bg-[#161b1b]/90 px-16 py-3 text-[24px] leading-none tracking-[0.04em] text-cream shadow-lg backdrop-blur transition-colors duration-300"
+      >
+        <span data-i18n="topbar">ONE BITE IN BANGKOK</span>
+        <button
+          id="menu-toggle"
+          type="button"
+          class="pointer-events-auto absolute right-5 flex h-7 w-8 flex-col justify-center gap-1.5"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="site-menu"
+        >
+          <span
+            class="menu-line h-px w-full bg-cream transition-colors duration-300"
+          ></span>
+          <span
+            class="menu-line h-px w-full bg-cream transition-colors duration-300"
+          ></span>
+          <span
+            class="menu-line h-px w-full bg-cream transition-colors duration-300"
+          ></span>
+        </button>
+      </div>
+      <div
+        id="language-switcher"
+        class="pointer-events-auto absolute right-5 top-5 flex h-[90px] w-[53px] flex-col overflow-hidden rounded-[10px] border-2 border-white/80 text-[15px] leading-none sm:right-8"
+      >
+        <button
+          type="button"
+          data-language="en"
+          class="language-button flex-1 font-light"
+          aria-pressed="true"
+        >
+          EN
+        </button>
+        <button
+          type="button"
+          data-language="nl"
+          class="language-button flex-1 font-light"
+          aria-pressed="false"
+        >
+          NL
+        </button>
+      </div>
+    </header>
+
+    <div
+      id="site-menu"
+      class="fixed inset-0 z-50 hidden bg-[#020a12]/80 px-5 pb-5 pt-5 sm:px-8 sm:pb-8 sm:pt-5"
+      aria-hidden="true"
+    >
+      <div class="mx-auto flex w-full max-w-[600px] flex-col">
+        <div
+          class="relative flex min-h-[50px] shrink-0 items-center justify-center rounded-[10px] border border-stone-300 bg-white px-16 py-3 text-[24px] leading-none tracking-[0.04em] text-stone-900"
+        >
+          <span data-i18n="topbar">ONE BITE IN BANGKOK</span>
+          <button
+            id="menu-close"
+            type="button"
+            class="absolute right-3 grid h-8 w-8 place-items-center"
+            aria-label="Close navigation menu"
+          >
+            <span class="absolute h-px w-8 rotate-45 bg-stone-900"></span>
+            <span class="absolute h-px w-8 -rotate-45 bg-stone-900"></span>
+          </button>
+        </div>
+        <div class="mt-2 overflow-hidden rounded-[10px] bg-white">
+          <img
+            class="mobile-menu-logo hidden"
+            src="images/logo-bw.svg"
+            alt="One Bite in Bangkok"
+          />
+          <nav
+            class="flex shrink-0 flex-col items-center gap-3 py-5 text-[15px] leading-none text-stone-800"
+            aria-label="Main navigation"
+          >
+            <a href="#block-1" data-i18n="navHome">Home</a>
+            <a href="weekly-menu.html" data-i18n="navWeekly">The Weekly Bite</a>
+            <a href="private-dining.html" data-i18n="navPrivate"
+              >Private Dining</a
+            >
+            <a href="catering.html" data-i18n="navCatering">Catering</a>
+            <a href="about.html" data-i18n="navAbout">About</a>
+          </nav>
+          <div class="menu-footer">
+            <nav class="site-menu-social" aria-label="Social media">
+              <a href="https://www.instagram.com/onebiteinbkk/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                ><img src="images/instagram2.svg" alt=""
+              /></a>
+              <a href="https://www.facebook.com/p/One-bite-in-Bangkok-afhaal-100088665402753/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+                ><img src="images/facebook.svg" alt=""
+              /></a>
+              <a href="https://wa.me/31627202266" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                ><img src="images/whatsapp2.svg" alt=""
+              /></a>
+            </nav>
+            <div class="menu-language-switcher" aria-label="Language selection">
+              <button
+                class="language-button menu-language-button"
+                type="button"
+                data-language="en"
+                aria-pressed="true"
+              >
+                EN
+              </button>
+              <button
+                class="language-button menu-language-button"
+                type="button"
+                data-language="nl"
+                aria-pressed="false"
+              >
+                NL
+              </button>
+            </div>
+          </div>
+          <div class="px-3 pb-3">
+            <div
+              id="menu-image"
+              class="aspect-[16/9] w-full bg-cover bg-center"
+              style="background-image: url(&quot;images/menu1.webp&quot;)"
+              aria-label="Thai food"
+              role="img"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section
+        id="block-1"
+        data-block="1"
+        class="scroll-block relative flex min-h-screen items-center justify-center overflow-hidden bg-cover bg-center bg-no-repeat px-6 text-center"
+        style="background-image: url(&quot;images/home-bg1.webp&quot;)"
+      >
+        <div class="hero-overlay absolute inset-0 bg-[#020912]/25"></div>
+        <div class="hero-content relative z-10 -mt-2 max-w-xl">
+          <img
+            src="images/onebitelogo.svg"
+            alt="One Bite"
+            class="hero-logo-reveal hero-delay-1 mx-auto mb-4 w-[146px] object-contain sm:w-[166px]"
+          />
+          <h1
+            data-i18n="heroTitle"
+            class="hero-reveal hero-delay-2 font-display text-[clamp(3.25rem,7vw,6.5rem)] leading-[0.9] tracking-[0.01em] text-cream"
+          >
+              Bangkok, <br class="hidden sm:block" /><span class="text-gold"
+              >at home.</span
+            >
+          </h1>
+          <p
+            class="hero-copy hero-reveal hero-delay-3 mx-auto mt-8 max-w-xs text-sm leading-5 tracking-[0.01em] text-stone-200 sm:text-base"
+            data-i18n="subtitle"
+          >
+            Three ways to enjoy Bangkok at home in Eindhoven: weekly menus, private dining &amp; catering.
+          </p>
+          <a
+            href="about.html"
+            class="hero-cta hero-reveal hero-delay-4 mt-6 inline-flex min-w-48 items-center justify-center rounded-[10px] border border-gold px-6 py-3 text-sm text-[#e3ad60] transition duration-200 hover:bg-gold hover:text-ink focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-ink"
+            ><span data-i18n="button">Meet the Chef</span
+            ><span class="ml-2" aria-hidden="true">&rarr;</span></a
+          >
+        </div>
+      </section>
+      <section
+        id="block-2"
+        data-block="2"
+        class="scroll-block flex min-h-screen items-center overflow-hidden border-t border-white/10 bg-[#F7E9DA] px-6 pb-12 pt-28"
+      >
+        <div
+          class="block-two-content mx-auto grid w-full max-w-[1240px] items-center gap-10 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-9"
+        >
+          <div class="weekly-intro text-center lg:text-left">
+            <div
+              class="flex items-center justify-center gap-2 text-gold lg:justify-start"
+            >
+              <img
+                src="images/flower.svg"
+                alt=""
+                class="h-6 w-6 object-contain"
+              />
+              <span
+                class="border-b border-gold pb-1 text-base tracking-wide"
+                data-i18n="weeklyLabel"
+                >WEEKLY MENU</span
+              >
+            </div>
+            <h2
+              data-i18n="weeklyTitle"
+              class="mt-8 font-display text-[clamp(3rem,5vw,4.25rem)] leading-[0.9] text-[#46402f]"
+            >
+              Fresh Thai<br />
+              flavours,
+            </h2>
+            <p
+              data-i18n="weeklyTagline"
+              class="mt-4 font-display text-[clamp(2.25rem,4vw,3.4rem)] italic leading-none text-gold"
+            >
+              Crafted weekly.
+            </p>
+            <div
+              class="weekly-intro-divider my-7 flex items-center gap-3"
+              aria-hidden="true"
+            >
+              <span class="h-px flex-1 bg-gold/70"></span>
+              <img
+                src="images/flower.svg"
+                alt=""
+                class="h-6 w-6 object-contain"
+              />
+              <span class="h-px flex-1 bg-gold/70"></span>
+            </div>
+            <a
+              href="weekly-menu.html"
+              class="weekly-menu-button inline-flex items-center justify-center rounded-[10px] bg-[#c99043] px-4 py-3 text-sm text-white transition hover:bg-[#b77d35]"
+            >
+              <span data-i18n="weeklyButton">Explore the Weekly Bite</span>
+              <span class="ml-3" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+          <div class="weekly-carousel min-w-0">
+            <div
+              class="weekly-menu-track grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+            >
+              <img
+                src="images/weekly1.webp"
+                alt="One Bite weekly menu 1"
+                class="weekly-menu-image w-full"
+              />
+              <img
+                src="images/weekly2.webp"
+                alt="One Bite weekly menu 2"
+                class="weekly-menu-image w-full"
+              />
+              <img
+                src="images/weekly3.webp"
+                alt="One Bite weekly menu 3"
+                class="weekly-menu-image w-full"
+              />
+              <img
+                src="images/weekly4.webp"
+                alt="One Bite weekly menu 4"
+                class="weekly-menu-image w-full"
+              />
+            </div>
+            <div
+              class="weekly-menu-controls mt-8 flex items-center justify-center gap-5 sm:gap-7"
+            >
+              <button
+                id="weekly-menu-previous"
+                type="button"
+                class="grid h-10 w-10 place-items-center rounded-full border border-gold text-2xl leading-none text-gold transition hover:bg-gold hover:text-[#413a2d] focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-[#F7E9DA] sm:h-12 sm:w-12"
+                aria-label="Previous weekly menu set"
+              >
+                <span aria-hidden="true">&larr;</span>
+              </button>
+              <div
+                class="flex items-center gap-4"
+                aria-label="Weekly menu sets"
+              >
+                <button
+                  type="button"
+                  class="weekly-menu-dot h-2.5 w-2.5 rounded-full bg-gold"
+                  aria-label="Show weekly menu set 1"
+                  aria-current="true"
+                ></button>
+                <button
+                  type="button"
+                  class="weekly-menu-dot h-2.5 w-2.5 rounded-full bg-[#dfd2c2]"
+                  aria-label="Show weekly menu set 2"
+                  aria-current="false"
+                ></button>
+                <button
+                  type="button"
+                  class="weekly-menu-dot h-2.5 w-2.5 rounded-full bg-[#dfd2c2]"
+                  aria-label="Show weekly menu set 3"
+                  aria-current="false"
+                ></button>
+                <button
+                  type="button"
+                  class="weekly-menu-dot h-2.5 w-2.5 rounded-full bg-[#dfd2c2]"
+                  aria-label="Show weekly menu set 4"
+                  aria-current="false"
+                ></button>
+              </div>
+              <button
+                id="weekly-menu-next"
+                type="button"
+                class="grid h-10 w-10 place-items-center rounded-full border border-gold text-2xl leading-none text-gold transition hover:bg-gold hover:text-[#413a2d] focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-[#F7E9DA] sm:h-12 sm:w-12"
+                aria-label="Next weekly menu set"
+              >
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </div>
+          <div
+            class="weekly-swipe-hint hidden"
+            aria-hidden="true"
+            data-i18n="swipeHint"
+          >
+            SWIPE TO EXPLORE
+          </div>
+        </div>
+      </section>
+      <section
+        id="block-3"
+        data-block="3"
+        class="scroll-block relative flex min-h-screen items-center overflow-hidden border-t border-white/10 bg-cover bg-center bg-no-repeat px-6 pt-16 text-cream"
+        style="background-image: url(&quot;images/home-bg3.webp&quot;)"
+      >
+        <div
+          class="private-dining-overlay absolute inset-0 bg-gradient-to-r from-[#020912]/70 via-[#020912]/25 to-transparent"
+        ></div>
+        <div
+          class="private-dining-content relative z-10 mx-auto w-full max-w-[1240px]"
+        >
+          <div
+            class="private-dining-copy max-w-[390px] text-center lg:text-left"
+          >
+            <div
+              class="private-dining-label flex items-center justify-center gap-2 text-gold lg:justify-start"
+            >
+              <img
+                src="images/flower.svg"
+                alt=""
+                class="h-6 w-6 object-contain"
+              />
+              <span
+                class="border-b border-gold pb-1 text-base tracking-wide"
+                data-i18n="privateLabel"
+                >PRIVATE DINING</span
+              >
+            </div>
+            <h2
+              data-i18n="privateTitle"
+              class="mt-8 font-display text-[clamp(3rem,5vw,4.25rem)] leading-[0.9] text-cream"
+            >
+              Private Thai dining,
+            </h2>
+            <p
+              data-i18n="privateTagline"
+              class="private-dining-tagline mt-4 font-display text-[clamp(2.25rem,4vw,3.4rem)] italic leading-none text-gold"
+            >
+              at your table.
+            </p>
+            <p
+              class="private-dining-description mt-7 text-sm leading-5 text-stone-200 sm:text-base"
+              data-i18n="privateDescription"
+            >
+              Enjoy an authentic Thai dining experience<br
+                class="hidden lg:block"
+              />
+              in the comfort of your home.
+            </p>
+            <a
+              href="private-dining.html"
+              class="private-dining-button mt-5 inline-flex items-center justify-center rounded-[10px] border border-gold px-4 py-3 text-sm text-[#e3ad60] transition hover:bg-gold hover:text-ink focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-ink"
+            >
+              <span data-i18n="privateButton">Explore your Dining</span>
+              <span class="ml-5" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section
+        id="block-4"
+        data-block="4"
+        class="scroll-block flex h-screen items-center overflow-hidden border-t border-white/10 bg-[#F7E9DA] px-6 pb-12 pt-28"
+      >
+        <div
+          class="block-four-content mx-auto grid w-full max-w-[1240px] items-center gap-10 lg:grid-cols-[455px_minmax(0,1fr)] lg:gap-9"
+        >
+          <div class="catering-copy text-center lg:text-left">
+            <div
+              class="catering-label flex items-center justify-center gap-2 text-gold lg:justify-start"
+            >
+              <img
+                src="images/flower.svg"
+                alt=""
+                class="h-6 w-6 object-contain"
+              />
+              <span
+                class="border-b border-gold pb-1 text-base tracking-wide"
+                data-i18n="cateringLabel"
+                >CATERING</span
+              >
+            </div>
+            <h2
+              data-i18n="cateringTitle"
+              class="catering-title mt-8 font-display text-[clamp(3rem,5vw,4.25rem)] leading-[0.9] text-[#46402f]"
+            >
+              Catering with<br />Bangkok flavour.
+            </h2>
+            <p
+              data-i18n="cateringTagline"
+              class="catering-tagline mt-4 font-display text-[clamp(2.25rem,4vw,3.4rem)] italic leading-none text-gold"
+            >
+              ready to share
+            </p>
+            <div
+              class="catering-divider my-7 flex items-center gap-3"
+              aria-hidden="true"
+            >
+              <span class="h-px flex-1 bg-gold/70"></span>
+              <img
+                src="images/flower.svg"
+                alt=""
+                class="h-6 w-6 object-contain"
+              />
+              <span class="h-px flex-1 bg-gold/70"></span>
+            </div>
+            <p
+              class="catering-description text-sm leading-5 text-[#514a3b] sm:text-base"
+              data-i18n="cateringDescription"
+            >
+              Thoughtfully prepared Thai dishes for<br
+                class="hidden lg:block"
+              />
+              celebrations, gatherings and special occasions.
+            </p>
+            <a
+              href="catering.html"
+              class="catering-button mt-5 inline-flex items-center justify-center rounded-[10px] bg-[#c99043] px-4 py-3 text-sm text-white transition hover:bg-[#b77d35] hover:text-white"
+            >
+              <span data-i18n="cateringButton">Discover Catering</span>
+              <span class="ml-5" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+          <img
+            src="images/home-catering.webp"
+            alt="One Bite catering dishes"
+            class="catering-image max-h-[calc(100vh-10rem)] w-full rounded-[6px] object-cover lg:max-w-[634px] lg:justify-self-end"
+          />
+        </div>
+      </section>
+      <section
+        id="block-5"
+        data-block="5"
+        class="scroll-block relative flex h-screen items-center overflow-hidden border-t border-white/10 bg-cover bg-center bg-no-repeat px-6 pt-16 text-cream"
+        style="background-image: url(&quot;images/home-bg5.webp&quot;)"
+      >
+        <div
+          class="story-overlay absolute inset-0 bg-gradient-to-r from-[#020912]/70 via-[#020912]/30 to-transparent"
+        ></div>
+        <div class="story-content relative z-10 mx-auto w-full max-w-[1240px]">
+          <div class="story-copy max-w-[430px] text-center lg:text-left">
+            <div
+              class="story-label flex items-center justify-center gap-2 text-gold lg:justify-start"
+            >
+              <img
+                src="images/flower.svg"
+                alt=""
+                class="h-6 w-6 object-contain"
+              />
+              <span
+                class="border-b border-gold pb-1 text-base tracking-wide"
+                data-i18n="storyLabel"
+                >OUR STORY</span
+              >
+            </div>
+            <h2
+              data-i18n="storyTitle"
+              class="story-title mt-8 font-display text-[clamp(2.9rem,5vw,4.1rem)] leading-[0.95] tracking-[0.03em] text-cream"
+            >
+              FROM BANGKOK,
+            </h2>
+            <p
+              data-i18n="storyTagline"
+              class="story-tagline mt-2 font-display text-[clamp(2.9rem,5vw,4.1rem)] leading-[0.95] text-gold"
+            >
+              with heart.
+            </p>
+            <div
+              class="story-divider my-6 flex items-center gap-3"
+              aria-hidden="true"
+            >
+              <span class="h-px flex-1 bg-gold/70"></span>
+              <img
+                src="images/flower.svg"
+                alt=""
+                class="h-6 w-6 object-contain"
+              />
+              <span class="h-px flex-1 bg-gold/70"></span>
+            </div>
+            <div
+              class="story-body space-y-5 text-sm leading-5 text-stone-200 sm:text-base"
+            >
+              <p data-i18n="storyBody1">
+                One Bite in Bangkok began with a simple belief:<br
+                  class="hidden lg:block"
+                />
+                great Thai food brings people together.
+              </p>
+              <p data-i18n="storyBody2">
+                We bring authentic Thai flavours to Eindhoven<br
+                  class="hidden lg:block"
+                />
+                through weekly menus, private dining,<br
+                  class="hidden lg:block"
+                />
+                and unforgettable moments shared.
+              </p>
+            </div>
+            <a
+              href="#block-6"
+              class="story-button mt-5 inline-flex items-center justify-center rounded-[10px] border border-gold px-4 py-3 text-sm text-[#e3ad60] transition hover:bg-gold hover:text-ink focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-ink"
+            >
+              <span data-i18n="storyButton">Read Our Story</span>
+              <span class="ml-14" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section
+        id="block-6"
+        data-block="6"
+        class="scroll-block relative h-screen overflow-hidden border-t border-white/10 bg-[#F7E9DA] bg-cover bg-center bg-no-repeat px-6 pt-16 text-[#46402f]"
+        style="background-image: url(&quot;images/main-bg6.webp&quot;)"
+      >
+        <div
+          class="contact-content mx-auto flex h-full w-full max-w-[1240px] flex-col items-center justify-between pb-5 pt-24 text-center"
+        >
+          <div class="contact-intro">
+            <div
+              class="contact-label flex items-center justify-center gap-2 text-gold"
+            >
+              <img
+                src="images/flower.svg"
+                alt=""
+                class="h-6 w-6 object-contain"
+              />
+              <span
+                class="border-b border-gold pb-1 text-base tracking-wide"
+                data-i18n="contactLabel"
+                >CONTACT</span
+              >
+            </div>
+            <h2
+              data-i18n="contactTitle"
+              class="contact-title mt-7 font-display text-[clamp(3.6rem,6vw,5.1rem)] leading-[0.9]"
+            >
+              We&rsquo;re here to help.
+            </h2>
+            <p
+              class="contact-subtitle text-[1.05rem] leading-6 sm:text-[1.2rem]"
+              data-i18n="contactSubtitle"
+            >
+              We&rsquo;d love to hear from you.
+            </p>
+            <a
+              href="https://wa.me/31627202266"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-whatsapp-button mt-6 inline-flex items-center justify-start rounded-[18px] bg-[#d99632] px-5 py-3 text-base text-white transition hover:bg-[#c78322] hover:text-white"
+            >
+              <span class="whatsapp-icon-circle">
+                <img src="images/whatsappb.svg" alt="" />
+              </span>
+              <span class="whatsapp-copy">
+                <span class="whatsapp-title" data-i18n="whatsapp">Chat on WhatsApp</span>
+                <span class="whatsapp-number">+31 6 27202266</span>
+              </span>
+              <span class="whatsapp-arrow-circle" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+          <div class="contact-list contact-list-new">
+            <a
+              class="contact-item no-underline"
+              href="https://www.instagram.com/onebiteinbkk/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src="images/instagram.svg" alt="" class="contact-row-icon" />
+              <span class="contact-row-copy">
+                <span class="contact-row-title" data-i18n="contactInstagram">INSTAGRAM</span>
+                <span class="contact-row-value">@onebiteinbkk</span>
+              </span>
+              <span class="contact-row-arrow" aria-hidden="true">&rsaquo;</span>
+            </a>
+            <a
+              class="contact-item no-underline"
+              href="https://www.facebook.com/p/One-bite-in-Bangkok-afhaal-100088665402753/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src="images/facebook.svg" alt="" class="contact-row-icon" />
+              <span class="contact-row-copy">
+                <span class="contact-row-title" data-i18n="contactFacebook">FACEBOOK</span>
+                <span class="contact-row-value">One Bite in Bangkok</span>
+              </span>
+              <span class="contact-row-arrow" aria-hidden="true">&rsaquo;</span>
+            </a>
+            <a class="contact-item no-underline" href="tel:+31627202266">
+              <span class="contact-row-icon contact-phone-icon" aria-hidden="true">
+                <svg viewBox="0 0 50 50" role="img">
+                  <circle cx="25" cy="25" r="24" />
+                  <path d="M17.8 12.7c1-.6 2.2-.3 2.8.7l2.4 4.1c.5.9.4 2-.3 2.7l-1.8 1.8c1.3 2.7 3.1 4.6 5.8 5.8l1.8-1.8c.7-.7 1.8-.8 2.7-.3l4.1 2.4c1 .6 1.3 1.8.7 2.8l-1.2 2c-.8 1.4-2.4 2.2-4 1.9-4.6-.8-8.6-3-11.9-6.3s-5.5-7.3-6.3-11.9c-.3-1.6.5-3.2 1.9-4l2-1.2Z" />
+                </svg>
+              </span>
+              <span class="contact-row-copy">
+                <span class="contact-row-title" data-i18n="contactCall">CALL</span>
+                <span class="contact-row-value">+31 6 27202266</span>
+              </span>
+              <span class="contact-row-arrow" aria-hidden="true">&rsaquo;</span>
+            </a>
+            <a class="contact-item no-underline" href="mailto:onebiteinbkk@gmail.com">
+              <span class="contact-row-icon contact-email-icon" aria-hidden="true">
+                <svg viewBox="0 0 50 50" role="img">
+                  <circle cx="25" cy="25" r="24" />
+                  <path d="M12 16.5h26v17H12v-17Zm2.8 2.8v11.4h20.4V19.3H14.8Zm.4-.4 9.8 7.1 9.8-7.1 1.6 2.2-11.4 8.2-11.4-8.2 1.6-2.2Z" />
+                </svg>
+              </span>
+              <span class="contact-row-copy">
+                <span class="contact-row-title" data-i18n="contactEmail">EMAIL</span>
+                <span class="contact-row-value">onebiteinbkk@gmail.com</span>
+              </span>
+              <span class="contact-row-arrow" aria-hidden="true">&rsaquo;</span>
+            </a>
+          </div>
+          <div
+            class="contact-list contact-list-legacy mb-[100px] grid w-full grid-cols-2 gap-y-7 sm:grid-cols-4 sm:gap-y-0"
+          >
+            <a
+              class="contact-item px-4 sm:border-r sm:border-gold/25 no-underline"
+              href="https://www.instagram.com/onebiteinbkk/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="images/instagram.svg"
+                alt=""
+                class="mx-auto h-[4.2rem] w-[4.2rem] object-contain"
+              />
+              <h3
+                class="mt-4 text-[1.05rem] text-gold"
+                data-i18n="contactInstagram"
+              >
+                INSTAGRAM
+              </h3>
+              <img
+                src="images/flower.svg"
+                alt=""
+                class="mx-auto my-2 h-[1.2rem] w-[1.2rem] object-contain"
+              />
+              <p class="text-[1.05rem] text-[#29271f]">@onebiteinbkk</p>
+            </a>
+            <div class="contact-item px-4 sm:border-r sm:border-gold/25">
+              <img
+                src="images/kvn.svg"
+                alt=""
+                class="mx-auto h-[4.2rem] w-[4.2rem] object-contain"
+              />
+              <h3 class="mt-4 text-[1.05rem] text-gold" data-i18n="contactKvn">
+                KVN NUMBER
+              </h3>
+              <img
+                src="images/flower.svg"
+                alt=""
+                class="mx-auto my-2 h-[1.2rem] w-[1.2rem] object-contain"
+              />
+              <p class="text-[1.05rem] text-[#29271f]">88992527</p>
+            </div>
+            <div class="contact-item px-4 sm:border-r sm:border-gold/25">
+              <img
+                src="images/area.svg"
+                alt=""
+                class="mx-auto h-[4.2rem] w-[4.2rem] object-contain"
+              />
+              <h3 class="mt-4 text-[1.05rem] text-gold" data-i18n="contactArea">
+                SERVICE AREA
+              </h3>
+              <img
+                src="images/flower.svg"
+                alt=""
+                class="mx-auto my-2 h-[1.2rem] w-[1.2rem] object-contain"
+              />
+              <p class="text-[1.05rem] leading-[1.2] text-[#29271f]">
+                Eindhoven, Oirschot,<br />Son en Breugel ±10 km
+              </p>
+            </div>
+            <div class="contact-item px-4">
+              <img
+                src="images/whatsapp.svg"
+                alt=""
+                class="contact-whatsapp-icon mx-auto h-[4.2rem] w-[4.2rem] object-contain"
+              />
+              <h3
+                class="mt-4 text-[1.05rem] text-gold"
+                data-i18n="contactWhatsapp"
+              >
+                WHATSAPP
+              </h3>
+              <img
+                src="images/flower.svg"
+                alt=""
+                class="mx-auto my-2 h-[1.2rem] w-[1.2rem] object-contain"
+              />
+              <p class="text-[1.05rem] text-[#29271f]" data-i18n="contactHelp">
+                We’re here to help.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const blocks = [...document.querySelectorAll(".scroll-block")];
+      const topbar = document.querySelector("#topbar");
+      const menuLines = document.querySelectorAll(".menu-line");
+      const languageSwitcher = document.querySelector("#language-switcher");
+      const languageButtons = document.querySelectorAll(".language-button");
+      function setTopbarTheme(isLight) {
+        topbar.classList.toggle("bg-[#F7E9DA]", isLight);
+        topbar.classList.toggle("border-[#aaa095]", isLight);
+        topbar.classList.toggle("text-[#443e32]", isLight);
+        topbar.classList.toggle("shadow-none", isLight);
+        topbar.classList.toggle("bg-[#161b1b]/90", !isLight);
+        topbar.classList.toggle("border-white/10", !isLight);
+        topbar.classList.toggle("text-cream", !isLight);
+        topbar.classList.toggle("shadow-lg", !isLight);
+        menuLines.forEach((line) => {
+          line.classList.toggle("bg-[#443e32]", isLight);
+          line.classList.toggle("bg-cream", !isLight);
+        });
+        languageSwitcher.classList.toggle("border-[#626262]", isLight);
+        languageSwitcher.classList.toggle("border-white/80", !isLight);
+        languageButtons.forEach((button) => {
+          if (button.getAttribute("aria-pressed") === "true") return;
+          button.classList.toggle("text-[#626262]", isLight);
+          button.classList.toggle("text-cream", !isLight);
+        });
+      }
+      const lightTopbarBlocks = [
+        document.querySelector("#block-2"),
+        document.querySelector("#block-4"),
+        document.querySelector("#block-6"),
+      ];
+      const visibleLightTopbarBlocks = new Set();
+      const topbarThemeObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting)
+              visibleLightTopbarBlocks.add(entry.target);
+            else visibleLightTopbarBlocks.delete(entry.target);
+          });
+          setTopbarTheme(visibleLightTopbarBlocks.size > 0);
+        },
+        { threshold: 0.55 },
+      );
+      lightTopbarBlocks.forEach((block) => topbarThemeObserver.observe(block));
+      const blockOne = document.querySelector("#block-1");
+      const blockOneTopbarObserver = new IntersectionObserver(
+        ([entry]) => {
+          topbar.classList.toggle("block-1-active", entry.isIntersecting);
+        },
+        { threshold: 0.5 },
+      );
+      blockOneTopbarObserver.observe(blockOne);
+      const blockTwo = document.querySelector("#block-2");
+      const blockTwoTopbarObserver = new IntersectionObserver(
+        ([entry]) => {
+          topbar.classList.toggle("block-2-active", entry.isIntersecting);
+        },
+        { threshold: 0.5 },
+      );
+      blockTwoTopbarObserver.observe(blockTwo);
+      const blockThree = document.querySelector("#block-3");
+      const blockThreeTopbarObserver = new IntersectionObserver(
+        ([entry]) => {
+          topbar.classList.toggle("block-3-active", entry.isIntersecting);
+        },
+        { threshold: 0.5 },
+      );
+      blockThreeTopbarObserver.observe(blockThree);
+      const blockFour = document.querySelector("#block-4");
+      const blockFourTopbarObserver = new IntersectionObserver(
+        ([entry]) => {
+          topbar.classList.toggle("block-4-active", entry.isIntersecting);
+        },
+        { threshold: 0.5 },
+      );
+      blockFourTopbarObserver.observe(blockFour);
+      const blockFive = document.querySelector("#block-5");
+      const blockFiveTopbarObserver = new IntersectionObserver(
+        ([entry]) => {
+          topbar.classList.toggle("block-5-active", entry.isIntersecting);
+        },
+        { threshold: 0.5 },
+      );
+      blockFiveTopbarObserver.observe(blockFive);
+      const blockSix = document.querySelector("#block-6");
+      const blockSixTopbarObserver = new IntersectionObserver(
+        ([entry]) => {
+          topbar.classList.toggle("block-6-active", entry.isIntersecting);
+        },
+        { threshold: 0.5 },
+      );
+      blockSixTopbarObserver.observe(blockSix);
+      const siteMenu = document.querySelector("#site-menu");
+      const menuToggle = document.querySelector("#menu-toggle");
+      const menuClose = document.querySelector("#menu-close");
+      const menuImage = document.querySelector("#menu-image");
+      function closeMenu() {
+        siteMenu.classList.add("hidden");
+        siteMenu.setAttribute("aria-hidden", "true");
+        menuToggle.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("menu-open");
+      }
+      function openMenu() {
+        const imageNumber = Math.floor(Math.random() * 5) + 1;
+        menuImage.style.backgroundImage = `url('images/menu${imageNumber}.webp')`;
+        siteMenu.classList.remove("hidden");
+        siteMenu.setAttribute("aria-hidden", "false");
+        menuToggle.setAttribute("aria-expanded", "true");
+        document.body.classList.add("menu-open");
+      }
+      menuToggle.addEventListener("click", openMenu);
+      menuClose.addEventListener("click", closeMenu);
+      siteMenu.addEventListener("click", (event) => {
+        if (event.target === siteMenu) closeMenu();
+      });
+      siteMenu
+        .querySelectorAll("a")
+        .forEach((link) => link.addEventListener("click", closeMenu));
+
+      const weeklyMenuImages = [
+        ...document.querySelectorAll(".weekly-menu-image"),
+      ];
+      weeklyMenuImages.forEach((image, imageIndex) => {
+        image.dataset.weeklyNumber = String(imageIndex + 1);
+      });
+      const weeklyMenuDots = [...document.querySelectorAll(".weekly-menu-dot")];
+      const weeklyMenuSets = [
+        [1, 2, 3, 4],
+        [5, 6, 7, 8],
+        [9, 10, 11, 12],
+        [13, 14, 15, 16],
+      ];
+      let weeklyMenuSetIndex = 0;
+      let weeklyImagePrefix = "weekly";
+      const weeklyImagePath = (imageNumber) =>
+        `images/${weeklyImagePrefix}${imageNumber}.webp`;
+
+      function updateWeeklyMenuImages(language) {
+        weeklyImagePrefix = language === "nl" ? "weeklyd" : "weekly";
+        document.querySelectorAll(".weekly-menu-image").forEach((image) => {
+          const imageNumber = Number(image.dataset.weeklyNumber);
+          if (!imageNumber) return;
+          image.src = weeklyImagePath(imageNumber);
+          image.alt = `One Bite weekly menu ${imageNumber}`;
+        });
+      }
+
+      function showWeeklyMenuSet(nextIndex, direction = 1) {
+        weeklyMenuSetIndex =
+          (nextIndex + weeklyMenuSets.length) % weeklyMenuSets.length;
+        weeklyMenuImages.forEach((image, imageIndex) => {
+          const imageNumber = weeklyMenuSets[weeklyMenuSetIndex][imageIndex];
+          image.dataset.weeklyNumber = String(imageNumber);
+          image.classList.remove(
+            "weekly-menu-change-next",
+            "weekly-menu-change-previous",
+          );
+          image.src = weeklyImagePath(imageNumber);
+          image.alt = `One Bite weekly menu ${imageNumber}`;
+          void image.offsetWidth;
+          image.classList.add(
+            direction > 0
+              ? "weekly-menu-change-next"
+              : "weekly-menu-change-previous",
+          );
+        });
+        weeklyMenuDots.forEach((dot, dotIndex) => {
+          const isActive = dotIndex === weeklyMenuSetIndex;
+          dot.classList.toggle("bg-gold", isActive);
+          dot.classList.toggle("bg-[#dfd2c2]", !isActive);
+          dot.setAttribute("aria-current", isActive);
+        });
+      }
+      document
+        .querySelector("#weekly-menu-previous")
+        .addEventListener("click", () =>
+          showWeeklyMenuSet(weeklyMenuSetIndex - 1, -1),
+        );
+      document
+        .querySelector("#weekly-menu-next")
+        .addEventListener("click", () =>
+          showWeeklyMenuSet(weeklyMenuSetIndex + 1),
+        );
+      weeklyMenuDots.forEach((dot, index) =>
+        dot.addEventListener("click", () =>
+          showWeeklyMenuSet(index, index >= weeklyMenuSetIndex ? 1 : -1),
+        ),
+      );
+
+      function setupResponsiveWeeklyCarousel() {
+        if (!window.matchMedia("(max-width: 1023px)").matches) return;
+        const carousel = document.querySelector(".weekly-carousel");
+        const track = document.querySelector(".weekly-menu-track");
+        if (!carousel || !track) return;
+        const initialCards = [...track.querySelectorAll(".weekly-menu-image")];
+        if (initialCards.length < 2) return;
+
+        for (let imageNumber = 5; imageNumber <= 16; imageNumber += 1) {
+          const card = initialCards[0].cloneNode(true);
+          card.dataset.weeklyNumber = String(imageNumber);
+          card.src = weeklyImagePath(imageNumber);
+          card.alt = `One Bite weekly menu ${imageNumber}`;
+          track.append(card);
+        }
+        const cards = [...track.querySelectorAll(".weekly-menu-image")];
+
+        track.prepend(cards[cards.length - 1].cloneNode(true));
+        track.append(cards[0].cloneNode(true));
+
+        let resetTimer;
+        const getAllCards = () => [
+          ...track.querySelectorAll(".weekly-menu-image"),
+        ];
+        const setActiveCard = () => {
+          const carouselCenter = carousel.scrollLeft + carousel.clientWidth / 2;
+          const allCards = getAllCards();
+          const activeCard = allCards.reduce((nearest, card) =>
+            Math.abs(card.offsetLeft + card.offsetWidth / 2 - carouselCenter) <
+            Math.abs(
+              nearest.offsetLeft + nearest.offsetWidth / 2 - carouselCenter,
+            )
+              ? card
+              : nearest,
+          );
+          allCards.forEach((card) =>
+            card.classList.toggle("is-active", card === activeCard),
+          );
+          return allCards.indexOf(activeCard);
+        };
+        const moveTo = (index) => {
+          const allCards = getAllCards();
+          const card = allCards[index];
+          if (!card) return;
+          carousel.scrollLeft =
+            card.offsetLeft - (carousel.clientWidth - card.offsetWidth) / 2;
+          setActiveCard();
+        };
+
+        requestAnimationFrame(() => moveTo(1));
+        carousel.addEventListener("scroll", () => {
+          const activeIndex = setActiveCard();
+          window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(() => {
+            if (activeIndex === 0) moveTo(cards.length);
+            if (activeIndex === cards.length + 1) moveTo(1);
+          }, 90);
+        });
+      }
+      setupResponsiveWeeklyCarousel();
+
+      let isBlockScrolling = false;
+      let blockScrollReleaseTimer;
+      function currentBlockIndex() {
+        return blocks.reduce((closestIndex, block, index) => {
+          const closest = blocks[closestIndex].getBoundingClientRect();
+          const candidate = block.getBoundingClientRect();
+          return Math.abs(candidate.top) < Math.abs(closest.top)
+            ? index
+            : closestIndex;
+        }, 0);
+      }
+      function scrollToBlock(direction) {
+        const nextIndex = Math.max(
+          0,
+          Math.min(blocks.length - 1, currentBlockIndex() + direction),
+        );
+        if (nextIndex === currentBlockIndex() || isBlockScrolling) return;
+        isBlockScrolling = true;
+        const releaseBlockScroll = () => {
+          isBlockScrolling = false;
+          window.clearTimeout(blockScrollReleaseTimer);
+        };
+        window.addEventListener("scrollend", releaseBlockScroll, {
+          once: true,
+        });
+        blocks[nextIndex].scrollIntoView({ behavior: "smooth" });
+        blockScrollReleaseTimer = window.setTimeout(releaseBlockScroll, 950);
+      }
+      window.addEventListener(
+        "wheel",
+        (event) => {
+          if (Math.abs(event.deltaY) < 8) return;
+          event.preventDefault();
+          if (!siteMenu.classList.contains("hidden")) return;
+          if (isBlockScrolling) return;
+          scrollToBlock(event.deltaY > 0 ? 1 : -1);
+        },
+        { passive: false },
+      );
+      window.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !siteMenu.classList.contains("hidden")) {
+          closeMenu();
+          return;
+        }
+        const downKeys = ["ArrowDown", "PageDown"];
+        const upKeys = ["ArrowUp", "PageUp"];
+        if (
+          !siteMenu.classList.contains("hidden") ||
+          ![...downKeys, ...upKeys].includes(event.key)
+        )
+          return;
+        event.preventDefault();
+        if (isBlockScrolling) return;
+        scrollToBlock(downKeys.includes(event.key) ? 1 : -1);
+      });
+
+      const translations = {
+        en: {
+          topbar: "ONE BITE IN BANGKOK",
+          subtitle: "Three ways to enjoy Bangkok at home in Eindhoven: weekly menus, private dining &amp; catering.",
+          button: "Meet the Chef",
+          navHome: "Home",
+          navWeekly: "The Weekly Bite",
+          navPrivate: "Private Dining",
+          navCatering: "Catering",
+          navAbout: "About",
+          socialInstagram: "INSTAGRAM",
+          socialFacebook: "FACEBOOK",
+          socialWhatsapp: "WHATSAPP",
+          heroTitle:
+          'Bangkok, <br class="hidden sm:block" /><span class="text-gold">at home.</span>',
+          weeklyLabel: "WEEKLY MENU",
+          weeklyTitle: "Fresh Thai<br />flavours,",
+          weeklyTagline: "Crafted weekly.",
+          weeklyButton: "Explore the Weekly Bite",
+          swipeHint: "SWIPE TO EXPLORE",
+          privateLabel: "PRIVATE DINING",
+          privateTitle: "Private Thai dining,",
+          privateTagline: "at your table.",
+          privateDescription:
+            'Enjoy an authentic Thai dining experience<br class="hidden lg:block" /> in the comfort of your home.',
+          privateButton: "Explore your Dining",
+          cateringLabel: "CATERING",
+          cateringTitle: "Catering with<br />Bangkok flavour.",
+          cateringTagline: "ready to share",
+          cateringDescription:
+            'Thoughtfully prepared Thai dishes for<br class="hidden lg:block" /> celebrations, gatherings and special occasions.',
+          cateringButton: "Discover Catering",
+          storyLabel: "OUR STORY",
+          storyTitle: "FROM BANGKOK,",
+          storyTagline: "with heart.",
+          storyBody1:
+            'One Bite in Bangkok began with a simple belief:<br class="hidden lg:block" /> great Thai food brings people together.',
+          storyBody2:
+            'We bring authentic Thai flavours to Eindhoven<br class="hidden lg:block" /> through weekly menus, private dining,<br class="hidden lg:block" /> and unforgettable moments shared.',
+          storyButton: "Read Our Story",
+          contactLabel: "CONTACT",
+          contactTitle: "We’re here to help.",
+          contactSubtitle: "We’d love to hear from you.",
+          whatsapp: "Chat on WhatsApp",
+          contactInstagram: "INSTAGRAM",
+          contactFacebook: "FACEBOOK",
+          contactCall: "CALL",
+          contactEmail: "EMAIL",
+          contactKvn: "KVN NUMBER",
+          contactArea: "SERVICE AREA",
+          contactWhatsapp: "WHATSAPP",
+          contactHelp: "We’re here to help.",
+        },
+        nl: {
+          topbar: "ONE BITE IN BANGKOK",
+          subtitle: "Thaise weekmenu's &amp; private dining<br> in Eindhoven.",
+          button: "Ontmoet de chef",
+          navHome: "Home",
+          navWeekly: "The Weekly Bite",
+          navPrivate: "Privé dining",
+          navCatering: "Catering",
+          navAbout: "Over ons",
+          socialInstagram: "INSTAGRAM",
+          socialFacebook: "FACEBOOK",
+          socialWhatsapp: "WHATSAPP",
+          heroTitle:
+            'Bangkok,<br class="hidden sm:block" /><span class="text-gold">thuis.</span>',
+          weeklyLabel: "WEEKMENU",
+          weeklyTitle: "Verse Thaise<br />smaken,",
+          weeklyTagline: "Wekelijks vers bereid.",
+          weeklyButton: "Ontdek The Weekly Bite",
+          swipeHint: "VEEG OM TE BEKIJKEN",
+          privateLabel: "PRIVÉ DINING",
+          privateTitle: "Thais privé dineren,",
+          privateTagline: "aan jouw tafel.",
+          privateDescription:
+            'Geniet van een authentieke Thaise eetervaring<br class="hidden lg:block" /> bij jou thuis.',
+          privateButton: "Boek privé dining",
+          cateringLabel: "CATERING",
+          cateringTitle: "Catering met<br />Bangkokse smaak.",
+          cateringTagline: "klaar om te delen",
+          cateringDescription:
+            'Met zorg bereide Thaise gerechten voor<br class="hidden lg:block" /> vieringen, bijeenkomsten en bijzondere gelegenheden.',
+          cateringButton: "Ontdek catering",
+          storyLabel: "ONS VERHAAL",
+          storyTitle: "VAN BANGKOK,",
+          storyTagline: "met liefde.",
+          storyBody1:
+            'One Bite in Bangkok begon met een eenvoudig geloof:<br class="hidden lg:block" /> goed Thais eten brengt mensen samen.',
+          storyBody2:
+            'We brengen authentieke Thaise smaken naar Eindhoven<br class="hidden lg:block" /> via weekmenu\'s, private dining,<br class="hidden lg:block" /> en onvergetelijke momenten samen.',
+          storyButton: "Lees ons verhaal",
+          contactLabel: "CONTACT",
+          contactTitle: "We helpen je graag.",
+          contactSubtitle: "We horen graag van je.",
+          whatsapp: "Chat via WhatsApp",
+          contactInstagram: "INSTAGRAM",
+          contactFacebook: "FACEBOOK",
+          contactCall: "BELLEN",
+          contactEmail: "E-MAIL",
+          contactKvn: "KVK-NUMMER",
+          contactArea: "SERVICEGEBIED",
+          contactWhatsapp: "WHATSAPP",
+          contactHelp: "We helpen je graag.",
+        },
+      };
+      document.querySelectorAll(".language-button").forEach((button) =>
+        button.addEventListener("click", () => {
+          const language = button.dataset.language;
+          document.documentElement.lang = language;
+          document
+            .querySelectorAll("[data-i18n]")
+            .forEach(
+              (element) =>
+                (element.innerHTML =
+                  translations[language][element.dataset.i18n]),
+            );
+          updateWeeklyMenuImages(language);
+          document.querySelectorAll(".language-button").forEach((item) => {
+            const active = item === button;
+            item.classList.toggle("bg-[#c99043]", active);
+            item.classList.toggle("text-white", active);
+            const useLightTheme = topbar.classList.contains("bg-[#F7E9DA]");
+            item.classList.toggle("text-[#626262]", !active && useLightTheme);
+            item.classList.toggle("text-cream", !active && !useLightTheme);
+            item.setAttribute("aria-pressed", active);
+          });
+        }),
+      );
+    </script>
+  </body>
+</html>

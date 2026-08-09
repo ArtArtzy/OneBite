@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Private Dining | One Bite in Bangkok</title>
+    <style>
+      :root {
+        --cream: #f7e9da;
+        --ink: #020a12;
+        --gold: #c99043;
+        --gold-light: #e3ad60;
+      }
+
+      * { box-sizing: border-box; }
+
+      html,
+      body {
+        min-height: 100%;
+        margin: 0;
+      }
+
+      body {
+        background: #050304;
+        color: var(--cream);
+        font-family: Arial, sans-serif;
+      }
+
+      button,
+      a {
+        color: inherit;
+        font: inherit;
+      }
+
+      button {
+        border: 0;
+        cursor: pointer;
+      }
+
+      .private-page {
+        position: relative;
+        min-height: 100svh;
+        overflow: visible;
+        background: #050304;
+      }
+
+      .private-page::before {
+        position: absolute;
+        inset: 0;
+        height: 100dvh;
+        background: url("images/private-bg1-m.webp") center top / cover no-repeat;
+        content: "";
+      }
+
+      .private-page::after {
+        position: absolute;
+        inset: 0;
+        height: 100dvh;
+        background: linear-gradient(
+          to bottom,
+          rgb(2 9 18 / 12%) 0%,
+          rgb(2 9 18 / 12%) 47%,
+          rgb(5 3 4 / 30%) 57%,
+          rgb(5 3 4 / 96%) 72%,
+          #050304 82%,
+          #050304 100%
+        );
+        content: "";
+      }
+
+      .site-header {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 30;
+        display: flex;
+        min-height: 48px;
+        align-items: center;
+        padding: 8px 14px 0;
+        pointer-events: none;
+      }
+
+      .topbar {
+        position: relative;
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 3px 0 3px 37px;
+        color: #c29052;
+        font-size: 18px;
+        letter-spacing: 0.08em;
+        line-height: 1;
+      }
+
+      .menu-toggle {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: flex;
+        width: 36px;
+        height: 33px;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 7px;
+        padding: 5px 0;
+        background: transparent;
+        pointer-events: auto;
+      }
+
+      .menu-toggle span {
+        display: block;
+        width: 28px;
+        height: 1px;
+        background: var(--gold);
+      }
+
+      .language-switcher {
+        position: absolute;
+        top: 18px;
+        right: 14px;
+        display: flex;
+        width: 46px;
+        height: 74px;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid rgb(255 255 255 / 80%);
+        border-radius: 5px;
+        color: var(--cream);
+        font-size: 15px;
+        line-height: 1;
+        pointer-events: auto;
+      }
+
+      .language-button {
+        flex: 1;
+        background: transparent;
+      }
+
+      .language-button + .language-button {
+        border-top: 1px solid rgb(255 255 255 / 80%);
+      }
+
+      .language-button[aria-pressed="true"] {
+        background: var(--gold);
+        color: white;
+      }
+
+      .private-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        height: 100dvh;
+        min-height: 100dvh;
+        align-items: flex-end;
+        padding: 0 31px 28px;
+      }
+
+      .included-block {
+        position: relative;
+        z-index: 1;
+        min-height: 100dvh;
+        padding: 96px 28px 28px;
+        background: #fcf4ea;
+        color: #4b4435;
+      }
+
+      .included-content {
+        width: 100%;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+
+      .included-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--gold);
+      }
+
+      .included-label img {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+      }
+
+      .included-label span {
+        padding-bottom: 4px;
+        border-bottom: 1px solid var(--gold);
+        font-size: 16px;
+        letter-spacing: 0.02em;
+      }
+
+      .included-title {
+        margin: 12px 0 0;
+        color: #4b4435;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.15rem, 9vw, 3.2rem);
+        font-weight: 400;
+        line-height: 0.97;
+      }
+
+      .included-title span {
+        color: var(--gold);
+        font-style: italic;
+      }
+
+      .included-divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 52px 16px 0;
+      }
+
+      .included-divider::before,
+      .included-divider::after {
+        height: 1px;
+        flex: 1;
+        background: #c99043;
+        content: "";
+      }
+
+      .included-divider img {
+        width: 18px;
+        height: 18px;
+        object-fit: contain;
+      }
+
+      .included-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 24px;
+        margin-top: 22px;
+      }
+
+      .included-card {
+        display: flex;
+        min-height: 143px;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 8px;
+        flex-direction: column;
+        border: 1px solid var(--gold);
+        border-radius: 5px;
+        text-align: center;
+      }
+
+      .included-card img {
+        width: 60px;
+        height: 63px;
+        object-fit: contain;
+      }
+
+      .included-card p {
+        margin: 8px 0 0;
+        color: #4b4435;
+        font-size: 16px;
+        line-height: 1.25;
+      }
+
+      .included-bottom-divider {
+        margin-top: 28px;
+      }
+
+      .planning-block {
+        position: relative;
+        z-index: 1;
+        min-height: 100dvh;
+        overflow: hidden;
+        padding: 88px 24px 22px;
+        background: #0b0d0d url("images/private-bg2-m.webp") center top / cover no-repeat;
+        color: var(--cream);
+      }
+
+      .planning-content {
+        width: 100%;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+
+      .planning-title {
+        margin: 0;
+        color: var(--cream);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.35rem, 10vw, 3.3rem);
+        font-weight: 400;
+        line-height: 0.98;
+      }
+
+      .planning-title span {
+        color: var(--gold);
+      }
+
+      .planning-divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 18px 4px 0;
+      }
+
+      .planning-divider::before,
+      .planning-divider::after {
+        height: 1px;
+        flex: 1;
+        background: #b87931;
+        content: "";
+      }
+
+      .planning-divider img {
+        width: 18px;
+        height: 18px;
+        object-fit: contain;
+      }
+
+      .planning-description {
+        margin: 16px 0 0;
+        color: #f2e9df;
+        font-size: 16px;
+        line-height: 1.25;
+      }
+
+      .planning-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px 24px;
+        margin-top: 58px;
+      }
+
+      .planning-card {
+        display: flex;
+        min-height: 176px;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 8px;
+        flex-direction: column;
+        border: 1px solid #b87931;
+        border-radius: 5px;
+        background: rgb(7 10 10 / 34%);
+        text-align: center;
+      }
+
+      .planning-card img {
+        width: 64px;
+        height: 64px;
+        object-fit: contain;
+      }
+
+      .planning-card p {
+        margin: 10px 0 0;
+        color: #f2e9df;
+        font-size: 16px;
+        line-height: 1.22;
+      }
+
+      .planning-cta {
+        display: flex;
+        width: fit-content;
+        min-width: 196px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 42px auto 0;
+        padding: 10px 16px;
+        border-radius: 5px;
+        background: #c99043;
+        color: white;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 16px;
+        text-decoration: none;
+      }
+
+      .planning-cta img {
+        width: 20px;
+        height: 20px;
+        filter: brightness(0) invert(1);
+      }
+
+      .planning-note {
+        margin: 10px 0 0;
+        color: #f2e9df;
+        font-size: 13px;
+        text-align: center;
+      }
+
+      .private-copy {
+        width: 100%;
+        max-width: 360px;
+      }
+
+      .private-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--gold);
+      }
+
+      .private-label img {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+      }
+
+      .private-label span {
+        padding-bottom: 3px;
+        border-bottom: 1px solid var(--gold);
+        font-size: 16px;
+        letter-spacing: 0.02em;
+      }
+
+      .private-title {
+        margin: 13px 0 0;
+        color: var(--cream);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.5rem, 10vw, 3.25rem);
+        font-weight: 400;
+        line-height: 0.95;
+      }
+
+      .private-tagline {
+        margin: 8px 0 0;
+        color: var(--gold-light);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2rem, 9vw, 2.7rem);
+        font-style: italic;
+        line-height: 0.95;
+      }
+
+      .private-description {
+        max-width: 340px;
+        margin: 20px 0 0;
+        color: #f1e7dc;
+        font-size: 16px;
+        line-height: 1.25;
+      }
+
+      .private-button {
+        display: inline-flex;
+        min-width: 242px;
+        align-items: center;
+        justify-content: center;
+        margin-top: 12px;
+        padding: 14px 16px;
+        border: 1px solid var(--gold);
+        border-radius: 4px;
+        color: var(--gold-light);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 18px;
+        text-decoration: none;
+      }
+
+      .private-button span + span {
+        margin-left: 10px;
+        font-family: Arial, sans-serif;
+      }
+
+      .site-menu {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: none;
+        padding: 0;
+        background: rgb(2 10 18 / 70%);
+      }
+
+      .site-menu.is-open { display: block; }
+
+      .site-menu-panel {
+        height: 100%;
+        width: min(82vw, 300px);
+        padding: 24px 18px 20px;
+        background: var(--cream);
+        box-shadow: 12px 0 30px rgb(0 0 0 / 28%);
+      }
+
+      .site-menu-links {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 4px 0 12px;
+        color: #484135;
+        font-size: 17px;
+        letter-spacing: 0.02em;
+      }
+
+      .mobile-menu-logo {
+        display: block;
+        width: 112px;
+        height: auto;
+        margin: 0 auto 18px;
+      }
+
+      .site-menu-links a {
+        display: flex;
+        width: 100%;
+        min-height: 52px;
+        align-items: center;
+        padding: 0 12px;
+        border-bottom: 1px solid #e4d5c3;
+        text-decoration: none;
+      }
+
+      .site-menu-links a::after {
+        margin-left: auto;
+        color: #c29052;
+        content: "\2192";
+      }
+
+      .site-menu-social {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 14px 12px 16px;
+        color: #786e60;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+      }
+
+      .site-menu-social a {
+        display: flex;
+        width: 100%;
+        min-height: 44px;
+        align-items: center;
+        text-decoration: none;
+      }
+
+      .menu-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 12px 16px;
+      }
+
+      .menu-footer .site-menu-social {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0;
+      }
+
+      .menu-footer .site-menu-social a {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        min-height: 40px;
+        place-items: center;
+        border: 0;
+        border-radius: 0;
+      }
+
+      .menu-footer .site-menu-social img {
+        width: 23px;
+        height: 23px;
+        object-fit: contain;
+      }
+
+      .menu-language-switcher {
+        display: flex;
+        width: 92px;
+        height: 32px;
+        overflow: hidden;
+        border: 1px solid #d6c4a8;
+        border-radius: 10px;
+        color: #ad9777;
+      }
+
+      .menu-language-button {
+        flex: 1;
+        background: transparent;
+        font-size: 13px;
+        color: #777;
+        transition: background-color 160ms ease, color 160ms ease;
+      }
+
+      .menu-language-button + .menu-language-button {
+        border-left: 1px solid #d6c4a8;
+      }
+
+      .menu-language-button[aria-pressed="true"] {
+        background: #c99043;
+        color: white;
+      }
+      .menu-language-button[aria-pressed="false"] {
+        background: #f1eee9;
+        color: #777;
+      }
+
+      body.menu-open { overflow: hidden; }
+
+      .desktop-message { display: none; }
+
+      @media (max-width: 639px) {
+        html {
+          scroll-snap-type: y mandatory;
+          scroll-behavior: smooth;
+        }
+
+        .language-switcher {
+          display: none;
+        }
+
+        body {
+          overflow-x: hidden;
+        }
+
+        .scroll-block {
+          height: 100dvh;
+          min-height: 100dvh;
+          scroll-snap-align: start;
+          scroll-snap-stop: always;
+        }
+
+        .topbar.block-2-active {
+          color: #514b40;
+        }
+
+        .topbar.block-2-active .menu-toggle span {
+          background: #514b40;
+        }
+
+        .language-switcher.block-2-active {
+          border-color: #746c5d;
+          color: #514b40;
+        }
+
+        .language-switcher.block-2-active .language-button + .language-button {
+          border-color: #746c5d;
+        }
+
+        .included-block {
+          height: 100dvh;
+          min-height: 100dvh;
+          overflow: hidden;
+        }
+
+        .planning-block {
+          height: 100dvh;
+          min-height: 100dvh;
+        }
+
+        .topbar {
+          padding-left: 50px;
+          font-size: 17.42px;
+        }
+
+        .topbar .menu-toggle {
+          top: 0;
+          left: 0;
+          right: auto;
+          width: 34px;
+          height: 31px;
+          gap: 7px;
+          justify-content: center;
+          padding: 0;
+        }
+
+        .topbar .menu-toggle span {
+          width: 34px;
+        }
+
+        .topbar > [data-i18n="topbar"] {
+          position: relative;
+          top: 3px;
+        }
+      }
+
+      @media (min-width: 640px) {
+        .private-page { display: none; }
+
+        .desktop-message {
+          display: grid;
+          min-height: 100svh;
+          place-items: center;
+          padding: 32px;
+          background: var(--cream);
+          color: #46402f;
+          text-align: center;
+        }
+
+        .desktop-message h1 {
+          margin: 0;
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: 46px;
+          font-weight: 400;
+        }
+
+        .desktop-message p {
+          margin: 14px 0 0;
+          color: #716755;
+          font-size: 18px;
+        }
+      }
+
+      @media (max-width: 639px) and (max-height: 720px) {
+        .private-content {
+          padding-bottom: 20px;
+        }
+
+        .private-description {
+          margin-top: 14px;
+        }
+
+        .private-button {
+          margin-top: 10px;
+          padding-top: 11px;
+          padding-bottom: 11px;
+        }
+
+        .included-block {
+          padding: 76px 22px 16px;
+        }
+
+        .included-title {
+          font-size: 2rem;
+        }
+
+        .included-divider {
+          margin-top: 30px;
+        }
+
+        .included-grid {
+          gap: 14px 16px;
+          margin-top: 16px;
+        }
+
+        .included-card {
+          min-height: 112px;
+        }
+
+        .included-card img {
+          width: 50px;
+          height: 53px;
+        }
+
+        .included-card p {
+          margin-top: 4px;
+          font-size: 14px;
+        }
+
+        .included-bottom-divider {
+          margin-top: 16px;
+        }
+
+        .planning-block {
+          padding: 82px 24px 18px;
+        }
+
+        .planning-title {
+          font-size: 2.2rem;
+        }
+
+        .planning-grid {
+          gap: 14px 16px;
+          margin-top: 42px;
+        }
+
+        .planning-card {
+          min-height: 142px;
+        }
+
+        .planning-card img {
+          width: 54px;
+          height: 54px;
+        }
+
+        .planning-card p {
+          margin-top: 5px;
+          font-size: 14px;
+        }
+
+        .planning-cta {
+          margin-top: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="private-page">
+      <header class="site-header">
+        <div class="topbar">
+          <span data-i18n="topbar">ONE BITE IN BANGKOK</span>
+          <button
+            class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="site-menu"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+        <div class="language-switcher" aria-label="Language selection">
+          <button class="language-button" type="button" data-language="en" aria-pressed="true">EN</button>
+          <button class="language-button" type="button" data-language="nl" aria-pressed="false">NL</button>
+        </div>
+      </header>
+
+      <div class="private-content scroll-block">
+        <div class="private-copy">
+          <div class="private-label">
+            <img src="images/flower.svg" alt="" />
+            <span data-i18n="privateLabel">PRIVATE DINING</span>
+          </div>
+          <h1 class="private-title" data-i18n="privateTitle">Bangkok flavours,</h1>
+          <p class="private-tagline" data-i18n="privateTagline">served at home.</p>
+          <p class="private-description" data-i18n="privateDescription">
+            Enjoy a thoughtfully prepared Thai dining experience in your own space.
+          </p>
+          <a class="private-button" href="index.html#whatsapp">
+            <span data-i18n="privateButton">Discuss Your Dinner</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <section class="included-block scroll-block" id="included-block" aria-labelledby="included-title">
+        <div class="included-content">
+          <div class="included-label">
+            <img src="images/flower.svg" alt="" />
+            <span data-i18n="includedLabel">WHAT'S INCLUDED</span>
+          </div>
+          <h2 class="included-title" id="included-title" data-i18n="includedTitle">
+            A complete private<br /><span>dining</span> experience.
+          </h2>
+
+          <div class="included-divider" aria-hidden="true">
+            <span></span><img src="images/flower.svg" alt="" /><span></span>
+          </div>
+
+          <div class="included-grid">
+            <article class="included-card">
+              <img src="images/icon_dining1-1.svg" alt="" />
+              <p data-i18n="includedItem1">Personal menu<br />planning</p>
+            </article>
+            <article class="included-card">
+              <img src="images/icon_dining1-2.svg" alt="" />
+              <p data-i18n="includedItem2">Ingredient<br />shopping</p>
+            </article>
+            <article class="included-card">
+              <img src="images/icon_dining1-3.svg" alt="" />
+              <p data-i18n="includedItem3">Cooking in<br />your home</p>
+            </article>
+            <article class="included-card">
+              <img src="images/icon_dining1-4.svg" alt="" />
+              <p data-i18n="includedItem4">Table setting<br />&amp; serving</p>
+            </article>
+            <article class="included-card">
+              <img src="images/icon_dining1-5.svg" alt="" />
+              <p data-i18n="includedItem5">Kitchen<br />cleanup</p>
+            </article>
+            <article class="included-card">
+              <img src="images/icon_dining1-6.svg" alt="" />
+              <p data-i18n="includedItem6">Travel within<br />service area</p>
+            </article>
+          </div>
+
+          <div class="included-divider included-bottom-divider" aria-hidden="true">
+            <span></span><img src="images/flower.svg" alt="" /><span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="planning-block scroll-block" id="planning-block" aria-labelledby="planning-title">
+        <div class="planning-content">
+          <h2 class="planning-title" id="planning-title" data-i18n="planningTitle">
+            Planning<br />something <span>special?</span>
+          </h2>
+
+          <div class="planning-divider" aria-hidden="true">
+            <span></span><img src="images/flower.svg" alt="" /><span></span>
+          </div>
+
+          <p class="planning-description" data-i18n="planningDescription">
+            Tell us about your dinner and we’ll help create a memorable private Thai dining experience.
+          </p>
+
+          <div class="planning-grid">
+            <article class="planning-card">
+              <img src="images/icon_dining2-1.svg" alt="" />
+              <p data-i18n="planningItem1">For 4-12<br />guests</p>
+            </article>
+            <article class="planning-card">
+              <img src="images/icon_dining2-2.svg" alt="" />
+              <p data-i18n="planningItem2">Book around<br />15 days in<br />advance</p>
+            </article>
+            <article class="planning-card">
+              <img src="images/icon_dining2-3.svg" alt="" />
+              <p data-i18n="planningItem3">Eindhoven,<br />Oirschot and<br />Son en Breugel<br />±10 km</p>
+            </article>
+            <article class="planning-card">
+              <img src="images/icon_dining2-4.svg" alt="" />
+              <p data-i18n="planningItem4">Menus tailored<br />to your<br />occasion</p>
+            </article>
+          </div>
+
+          <a class="planning-cta" href="index.html#whatsapp">
+            <img src="images/whatsappb.svg" alt="" />
+            <span data-i18n="planningButton">Chat on WhatsApp</span>
+          </a>
+          <p class="planning-note" data-i18n="planningNote">We’ll be in touch within 24 hours.</p>
+        </div>
+      </section>
+
+      <div class="site-menu" id="site-menu" aria-hidden="true">
+        <div class="site-menu-panel">
+          <img class="mobile-menu-logo" src="images/logo-bw.svg" alt="One Bite in Bangkok" />
+          <nav class="site-menu-links" aria-label="Main navigation">
+            <a href="index.html#block-1" data-i18n="navHome">Home</a>
+            <a href="weekly-menu.html" data-i18n="navWeekly">The Weekly Bite</a>
+            <a href="private-dining.html" data-i18n="navPrivate">Private Dining</a>
+            <a href="catering.html" data-i18n="navCatering">Catering</a>
+            <a href="about.html" data-i18n="navAbout">About</a>
+          </nav>
+          <div class="menu-footer">
+            <nav class="site-menu-social" aria-label="Social media">
+              <a href="https://www.instagram.com/onebiteinbkk/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="images/instagram2.svg" alt="" /></a>
+              <a href="https://www.facebook.com/p/One-bite-in-Bangkok-afhaal-100088665402753/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="images/facebook.svg" alt="" /></a>
+              <a href="https://wa.me/31627202266" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="images/whatsapp.svg" alt="" /></a>
+            </nav>
+            <div class="menu-language-switcher" aria-label="Language selection">
+              <button class="language-button menu-language-button" type="button" data-language="en" aria-pressed="true">EN</button>
+              <button class="language-button menu-language-button" type="button" data-language="nl" aria-pressed="false">NL</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <section class="desktop-message" aria-labelledby="desktop-title">
+      <div>
+        <h1 id="desktop-title">Under construction</h1>
+        <p>Private dining is currently being prepared for larger screens.</p>
+      </div>
+    </section>
+
+    <script>
+      const menu = document.querySelector("#site-menu");
+      const menuToggle = document.querySelector("#menu-toggle");
+      const languageButtons = [...document.querySelectorAll(".language-button")];
+      const translations = {
+        en: {
+          topbar: "ONE BITE IN BANGKOK",
+          navHome: "Home",
+          navWeekly: "The Weekly Bite",
+          navPrivate: "Private Dining",
+          navCatering: "Catering",
+          navAbout: "About",
+          privateLabel: "PRIVATE DINING",
+          privateTitle: "Bangkok flavours,",
+          privateTagline: "served at home.",
+          privateDescription: "Enjoy a thoughtfully prepared Thai dining experience in your own space.",
+          privateButton: "Discuss Your Dinner",
+          includedLabel: "WHAT'S INCLUDED",
+          includedTitle: "A complete private<br><span>dining</span> experience.",
+          includedItem1: "Personal menu<br>planning",
+          includedItem2: "Ingredient<br>shopping",
+          includedItem3: "Cooking in<br>your home",
+          includedItem4: "Table setting<br>&amp; serving",
+          includedItem5: "Kitchen<br>cleanup",
+          includedItem6: "Travel within<br>service area",
+          planningTitle: "Planning<br>something <span>special?</span>",
+          planningDescription: "Tell us about your dinner and we’ll help create a memorable private Thai dining experience.",
+          planningItem1: "For 4-12<br>guests",
+          planningItem2: "Book around<br>15 days in<br>advance",
+          planningItem3: "Eindhoven,<br>Oirschot and<br>Son en Breugel<br>±10 km",
+          planningItem4: "Menus tailored<br>to your<br>occasion",
+          planningButton: "Chat on WhatsApp",
+          planningNote: "We’ll be in touch within 24 hours.",
+        },
+        nl: {
+          topbar: "ONE BITE IN BANGKOK",
+          navHome: "Home",
+          navWeekly: "The Weekly Bite",
+          navPrivate: "Privé dining",
+          navCatering: "Catering",
+          navAbout: "Over ons",
+          privateLabel: "PRIVÉ DINING",
+          privateTitle: "Bangkokse smaken,",
+          privateTagline: "thuis geserveerd.",
+          privateDescription: "Geniet van een zorgvuldig bereide Thaise eetervaring in je eigen ruimte.",
+          privateButton: "Bespreek je diner",
+          includedLabel: "WAT IS INBEGREPEN",
+          includedTitle: "Een complete privé<br><span>dining</span>-ervaring.",
+          includedItem1: "Persoonlijk menu<br>bespreken",
+          includedItem2: "Ingrediënten<br>inkopen",
+          includedItem3: "Koken bij<br>jou thuis",
+          includedItem4: "Tafel dekken<br>&amp; serveren",
+          includedItem5: "Keuken<br>schoonmaken",
+          includedItem6: "Reizen binnen<br>servicegebied",
+          planningTitle: "Iets bijzonders<br><span>plannen?</span>",
+          planningDescription: "Vertel ons over je diner en we helpen je een memorabele Thaise privé-ervaring te creëren.",
+          planningItem1: "Voor 4-12<br>gasten",
+          planningItem2: "Boek ongeveer<br>15 dagen<br>vooraf",
+          planningItem3: "Eindhoven,<br>Oirschot en<br>Son en Breugel<br>±10 km",
+          planningItem4: "Menu op maat<br>voor jouw<br>gelegenheid",
+          planningButton: "Chat via WhatsApp",
+          planningNote: "We nemen binnen 24 uur contact met je op.",
+        },
+      };
+
+      function closeMenu() {
+        menu.classList.remove("is-open");
+        menu.setAttribute("aria-hidden", "true");
+        menuToggle.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("menu-open");
+      }
+
+      function openMenu() {
+        menu.classList.add("is-open");
+        menu.setAttribute("aria-hidden", "false");
+        menuToggle.setAttribute("aria-expanded", "true");
+        document.body.classList.add("menu-open");
+      }
+
+      function setLanguage(language) {
+        const copy = translations[language];
+        document.documentElement.lang = language;
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          const key = element.dataset.i18n;
+          if (copy[key]) element.innerHTML = copy[key];
+        });
+        languageButtons.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.language === language));
+        });
+      }
+
+      menuToggle.addEventListener("click", openMenu);
+      menu.addEventListener("click", (event) => {
+        if (event.target === menu) closeMenu();
+      });
+      menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+      languageButtons.forEach((button) => {
+        button.addEventListener("click", () => setLanguage(button.dataset.language));
+      });
+      const topbar = document.querySelector(".topbar");
+      const languageSwitcher = document.querySelector(".language-switcher");
+      const includedBlock = document.querySelector("#included-block");
+      const includedObserver = new IntersectionObserver(
+        ([entry]) => {
+          topbar.classList.toggle("block-2-active", entry.isIntersecting);
+          languageSwitcher.classList.toggle("block-2-active", entry.isIntersecting);
+        },
+        { threshold: 0.55 },
+      );
+      includedObserver.observe(includedBlock);
+      window.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menu.classList.contains("is-open")) closeMenu();
+      });
+    </script>
+  </body>
+</html>

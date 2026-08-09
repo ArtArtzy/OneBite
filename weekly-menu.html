@@ -1,0 +1,2080 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Weekly Menu | One Bite in Bangkok</title>
+    <style>
+      :root {
+        --cream: #f7e9da;
+        --ink: #423e2c;
+        --gold: #c99043;
+        --line: #c9a26d;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+        margin: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-snap-type: y mandatory;
+      }
+
+      body {
+        background: var(--cream);
+        color: var(--ink);
+        font-family: Arial, sans-serif;
+      }
+
+      button,
+      a {
+        color: inherit;
+        font: inherit;
+      }
+
+      button {
+        border: 0;
+        cursor: pointer;
+      }
+
+      .mobile-page {
+        position: relative;
+        min-height: 100svh;
+        overflow: hidden;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        background-color: #f5e6d5;
+        background-image: url("images/menu-bg1-m.webp");
+        background-position: center top;
+        background-repeat: no-repeat;
+        background-size: auto 100%;
+      }
+
+      .site-header {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 8px 14px 0 10px;
+      }
+
+      .menu-toggle {
+        display: flex;
+        width: 36px;
+        height: 33px;
+        margin-right: 8px;
+        flex: 0 0 auto;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 7px;
+        padding: 5px 0;
+        background: transparent;
+      }
+
+      .menu-toggle span {
+        display: block;
+        width: 36px;
+        height: 1px;
+        background: var(--ink);
+      }
+
+      .brand-name {
+        font-size: 18px;
+        letter-spacing: 0.08em;
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      .language-switcher {
+        position: absolute;
+        top: 18px;
+        right: 14px;
+        display: flex;
+        width: 46px;
+        height: 74px;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid #655846;
+        border-radius: 5px;
+        background: rgb(247 233 218 / 55%);
+        font-size: 15px;
+        line-height: 1;
+      }
+
+      .language-button {
+        flex: 1;
+        background: transparent;
+      }
+
+      .language-button + .language-button {
+        border-top: 1px solid #655846;
+      }
+
+      .language-button[aria-pressed="true"] {
+        background: var(--gold);
+        color: white;
+      }
+
+      .page-content {
+        position: relative;
+        z-index: 1;
+        width: min(100%, 420px);
+        padding: 36px 23px 40px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--gold);
+        font-size: 13px;
+        letter-spacing: 0.03em;
+      }
+
+      .eyebrow img,
+      .ornament img {
+        width: 18px;
+        height: 18px;
+        object-fit: contain;
+      }
+
+      .eyebrow span {
+        padding-bottom: 4px;
+        border-bottom: 1px solid var(--gold);
+      }
+
+      h1,
+      .script-copy,
+      .description,
+      .whatsapp-button {
+        margin: 0;
+      }
+
+      h1 {
+        margin-top: 9px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.15rem, 9.6vw, 2.55rem);
+        font-weight: 400;
+        letter-spacing: 0.005em;
+        line-height: 0.98;
+        white-space: nowrap;
+      }
+
+      .script-copy {
+        margin-top: 10px;
+        color: var(--gold);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.75rem, 8vw, 2.2rem);
+        font-style: italic;
+        line-height: 1;
+      }
+
+      .ornament {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 132px;
+        margin-top: 15px;
+      }
+
+      .ornament span {
+        width: 49px;
+        height: 1px;
+        background: var(--line);
+      }
+
+      .description {
+        margin-top: 20px;
+        font-size: 14px;
+        line-height: 1.22;
+      }
+
+      .whatsapp-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 199px;
+        min-height: 37px;
+        margin-top: 13px;
+        padding: 7px 9px 7px 14px;
+        border-radius: 5px;
+        background: var(--gold);
+        color: white;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 15px;
+        text-decoration: none;
+      }
+
+      .whatsapp-button > span:first-child {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .whatsapp-button img {
+        width: 18px;
+        height: 18px;
+        filter: brightness(0) invert(1);
+      }
+
+      .whatsapp-arrow {
+        font-family: Arial, sans-serif;
+        font-size: 21px;
+        line-height: 1;
+      }
+
+      .desktop-message {
+        display: none;
+      }
+
+      .site-menu {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        visibility: hidden;
+        background: rgb(2 10 18 / 42%);
+        opacity: 0;
+        transition: opacity 180ms ease, visibility 180ms ease;
+      }
+
+      .site-menu.is-open {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      .site-menu-panel {
+        width: min(82vw, 300px);
+        height: 100%;
+        padding: 28px 18px 20px;
+        background: var(--cream);
+        box-shadow: 12px 0 30px rgb(0 0 0 / 28%);
+        transform: translateX(-100%);
+        transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .mobile-menu-logo {
+        display: none;
+      }
+
+      .site-menu.is-open .site-menu-panel {
+        transform: translateX(0);
+      }
+
+      .menu-close {
+        display: block;
+        width: 28px;
+        height: 28px;
+        margin-left: auto;
+        margin-bottom: 20px;
+        background: transparent;
+        font-size: 28px;
+        line-height: 1;
+      }
+
+      .site-menu nav {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .site-menu nav a {
+        display: flex;
+        min-height: 52px;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #e4d5c3;
+        font-size: 16px;
+        text-decoration: none;
+      }
+
+      .site-menu nav a::after {
+        color: var(--gold);
+        content: "→";
+        font-size: 18px;
+      }
+
+      .site-menu {
+        z-index: 50;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 20px;
+        background: rgb(2 10 18 / 80%);
+      }
+
+      .site-menu-panel {
+        display: flex;
+        width: min(100%, 600px);
+        flex-direction: column;
+        height: auto;
+        padding: 0;
+        background: transparent;
+        box-shadow: none;
+        transform: translateY(-8px);
+      }
+
+      .site-menu.is-open .site-menu-panel {
+        transform: translateY(0);
+      }
+
+      .site-menu-title {
+        position: relative;
+        display: flex;
+        min-height: 50px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #d6d0c8;
+        border-radius: 10px;
+        background: white;
+        color: #29271f;
+        padding: 12px 64px;
+        font-size: 24px;
+        letter-spacing: 0.04em;
+        line-height: 1;
+      }
+
+      .menu-close {
+        position: absolute;
+        top: 9px;
+        right: 12px;
+        width: 32px;
+        height: 32px;
+        margin: 0;
+        background: transparent;
+        font-size: 0;
+      }
+
+      .menu-close::before,
+      .menu-close::after {
+        position: absolute;
+        top: 15px;
+        left: 0;
+        width: 32px;
+        height: 1px;
+        background: #29271f;
+        content: "";
+      }
+
+      .menu-close::before { transform: rotate(45deg); }
+      .menu-close::after { transform: rotate(-45deg); }
+
+      .site-menu-body {
+        margin-top: 8px;
+        overflow: hidden;
+        border-radius: 10px;
+        background: white;
+      }
+
+      .site-menu nav a {
+        min-height: 0;
+        justify-content: center;
+        border: 0;
+        font-size: 15px;
+      }
+
+      .site-menu nav a::after {
+        content: none;
+      }
+
+      .site-menu-main {
+        gap: 13px;
+        padding: 20px 12px;
+        color: #29271f;
+        line-height: 1;
+      }
+
+      .site-menu-social {
+        gap: 13px;
+        padding: 0 12px 13px;
+        color: #29271f;
+        font-size: 14px;
+        line-height: 1;
+      }
+
+      .site-menu-image-wrap {
+        padding: 0 12px 13px;
+      }
+
+      .site-menu-image {
+        aspect-ratio: 16 / 9;
+        width: 100%;
+        background-position: center;
+        background-size: cover;
+      }
+
+      @media (max-width: 639px) {
+        .site-menu-social a {
+          width: 100%;
+          min-height: 44px;
+          align-items: center;
+        }
+
+        .site-menu-image-wrap {
+          display: none;
+        }
+      }
+
+      .weekly-block-two {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-height: 100svh;
+        overflow: hidden;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        background: #2d3033;
+        color: #f7e9da;
+      }
+
+      .block-two-header {
+        color: var(--gold);
+      }
+
+      .block-two-header .menu-toggle span {
+        background: var(--gold);
+      }
+
+      .block-two-header .language-switcher {
+        top: 18px;
+        right: 14px;
+        width: 46px;
+        height: 74px;
+        border-color: #f7e9da;
+        background: #202225;
+        font-size: 15px;
+      }
+
+      .block-two-header .language-button + .language-button {
+        border-color: #f7e9da;
+      }
+
+      .block-two-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        min-height: 0;
+        flex: 1;
+        flex-direction: column;
+        padding: 36px 23px 20px;
+        text-align: center;
+      }
+
+      .how-it-works {
+        display: flex;
+        width: max-content;
+        align-items: center;
+        gap: 8px;
+        color: var(--gold);
+        font-size: 13px;
+        letter-spacing: 0.03em;
+      }
+
+      .how-it-works img {
+        width: 18px;
+        height: 18px;
+        object-fit: contain;
+      }
+
+      .how-it-works span {
+        padding-bottom: 4px;
+        border-bottom: 1px solid var(--gold);
+      }
+
+      .block-two-content h2 {
+        margin: 9px 0 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2rem, 8.4vw, 2.3rem);
+        font-weight: 400;
+        letter-spacing: 0.005em;
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      .block-two-content h2 > span:last-child {
+        color: var(--gold);
+        font-style: italic;
+      }
+
+      .block-two-lede {
+        margin: 9px 0 0;
+        font-size: 14px;
+        line-height: 1.3;
+      }
+
+      .sets-left {
+        display: inline-flex;
+        min-width: 220px;
+        height: 39px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 15px;
+        padding: 0 16px;
+        border: 1px solid var(--gold);
+        border-radius: 5px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 15px;
+      }
+
+      .sets-icon,
+      .register-icon {
+        display: block;
+        flex: 0 0 auto;
+        object-fit: contain;
+      }
+
+      .sets-icon {
+        width: 25px;
+        height: 25px;
+      }
+
+      .register-icon {
+        width: 22px;
+        height: 22px;
+      }
+
+      .registration-card .sets-icon {
+        filter: brightness(0) saturate(100%) invert(28%) sepia(15%) saturate(865%)
+          hue-rotate(4deg) brightness(92%) contrast(90%);
+      }
+
+      .people-icon {
+        position: relative;
+        display: inline-block;
+        width: 24px;
+        height: 22px;
+      }
+
+      .people-icon::before,
+      .people-icon::after {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+        content: "";
+      }
+
+      .people-icon::before {
+        top: 0;
+        left: 8px;
+      }
+
+      .people-icon::after {
+        top: 3px;
+        left: 1px;
+      }
+
+      .menu-card {
+        display: block;
+        width: min(100%, 328px);
+        height: auto;
+        margin: 14px auto 0;
+      }
+
+      .menu-card-trigger {
+        display: flex;
+        min-height: 0;
+        flex: 1;
+        align-items: center;
+        justify-content: center;
+        width: min(100%, 328px);
+        margin: 14px auto 0;
+        padding: 0;
+        background: transparent;
+      }
+
+      .menu-card-trigger .menu-card {
+        width: 100%;
+        margin: 0;
+      }
+
+      .prepared-note {
+        margin: 13px 0 0;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+      }
+
+      .menu-image-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 19;
+        display: grid;
+        visibility: hidden;
+        place-items: center;
+        padding: 12px;
+        background: rgb(0 0 0 / 82%);
+        opacity: 0;
+        transition: opacity 180ms ease, visibility 180ms ease;
+      }
+
+      .menu-image-modal.is-open {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      .menu-image-modal img {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        max-height: calc(100svh - 24px);
+        object-fit: contain;
+      }
+
+      .register-button {
+        display: inline-flex;
+        align-self: center;
+        min-width: 215px;
+        height: 39px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 14px;
+        padding: 0 16px;
+        border-radius: 5px;
+        background: var(--gold);
+        color: white;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 15px;
+      }
+
+      .calendar-icon {
+        position: relative;
+        display: inline-grid;
+        width: 17px;
+        height: 17px;
+        place-items: center;
+        border: 1.5px solid currentColor;
+        border-radius: 3px;
+        font-family: Arial, sans-serif;
+        font-size: 0;
+        line-height: 1;
+      }
+
+      .calendar-icon::before {
+        position: absolute;
+        inset: 5px 2px 2px;
+        border: 1px solid currentColor;
+        content: "";
+      }
+
+      .calendar-icon::after {
+        position: absolute;
+        top: 5px;
+        right: 2px;
+        left: 2px;
+        height: 3px;
+        border-top: 1px solid currentColor;
+        content: "";
+      }
+
+      .registration-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: grid;
+        visibility: hidden;
+        place-items: center;
+        padding: 14px 19px;
+        background: rgb(0 0 0 / 68%);
+        opacity: 0;
+        transition: opacity 180ms ease, visibility 180ms ease;
+      }
+
+      .registration-modal.is-open {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      .registration-card {
+        position: relative;
+        width: min(100%, 350px);
+        max-height: calc(100svh - 28px);
+        overflow: auto;
+        padding: 20px 25px 12px;
+        border: 1px solid #efdec9;
+        border-radius: 8px;
+        outline: 6px solid #f7e9da;
+        background: #f7e9da;
+        color: var(--ink);
+      }
+
+      .order-icon {
+        display: block;
+        width: 31px;
+        height: 31px;
+        flex: 0 0 auto;
+        object-fit: contain;
+      }
+
+      .registration-logo {
+        display: block;
+        width: 76px;
+        height: auto;
+        margin: 0 auto 3px;
+      }
+
+      .registration-card h2 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2rem, 8.6vw, 2.2rem);
+        font-weight: 400;
+        line-height: 1;
+        text-align: center;
+      }
+
+      .registration-intro {
+        margin: 8px 0 0;
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .registration-card .sets-left {
+        display: flex;
+        width: 190px;
+        min-width: 0;
+        height: 32px;
+        margin: 9px auto 0;
+        padding: 0 10px;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+      }
+
+      .registration-card .people-icon {
+        transform: scale(0.82);
+      }
+
+      .form-divider {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 10px 0;
+        color: var(--gold);
+      }
+
+      .form-divider::before,
+      .form-divider::after {
+        height: 1px;
+        flex: 1;
+        background: var(--line);
+        content: "";
+      }
+
+      .form-divider span {
+        font-size: 15px;
+      }
+
+      .form-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 7px 0;
+        font-size: 14px;
+      }
+
+      .info-icon {
+        display: inline-grid;
+        width: 29px;
+        height: 29px;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 50%;
+        background: #efe0cc;
+        color: var(--gold);
+        font-size: 16px;
+      }
+
+      .registration-form input[type="text"],
+      .registration-form input[type="tel"] {
+        width: 100%;
+        height: 39px;
+        margin-top: 8px;
+        padding: 0 12px;
+        border: 1px solid #6e6a63;
+        border-radius: 5px;
+        background: #f7e9da;
+        color: var(--ink);
+        font-size: 14px;
+      }
+
+      .registration-form input::placeholder {
+        color: #c4c4c4;
+      }
+
+      .form-label {
+        display: block;
+        margin: 13px 3px 6px;
+        font-size: 15px;
+      }
+
+      .stepper {
+        display: flex;
+        width: 136px;
+        height: 34px;
+        margin-bottom: 11px;
+      }
+
+      .stepper button,
+      .stepper output {
+        display: grid;
+        width: 34px;
+        place-items: center;
+        border: 1px solid #77736d;
+        background: #f7e9da;
+        font-size: 23px;
+      }
+
+      .stepper output {
+        width: 68px;
+        border-right: 0;
+        border-left: 0;
+        font-size: 20px;
+      }
+
+      .choice-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .choice {
+        display: flex;
+        min-height: 50px;
+        align-items: center;
+        gap: 8px;
+        padding: 7px;
+        border: 1px solid #77736d;
+        border-radius: 5px;
+        font-size: 13px;
+        line-height: 1.15;
+      }
+
+      .choice input {
+        width: 23px;
+        height: 23px;
+        flex: 0 0 auto;
+        accent-color: #9d5d0f;
+      }
+
+      .form-actions {
+        display: grid;
+        grid-template-columns: 1fr 1.55fr;
+        gap: 8px;
+        margin-top: 11px;
+      }
+
+      .form-actions button {
+        height: 34px;
+        border-radius: 5px;
+        font-size: 13px;
+      }
+
+      .cancel-button {
+        border: 1px solid #d2944b;
+        background: #f7e9da;
+        color: var(--ink);
+      }
+
+      .submit-button {
+        background: #995712;
+        color: white;
+      }
+
+      .weekly-block-three {
+        position: relative;
+        min-height: 100svh;
+        overflow: hidden;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        background: #f7e9da;
+        color: var(--ink);
+      }
+
+      .block-three-content {
+        position: relative;
+        z-index: 1;
+        padding: 32px 10px 40px;
+      }
+
+      .block-three-heading {
+        padding: 0 10px;
+      }
+
+      .block-three-heading h2 {
+        margin: 9px 0 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.15rem, 9.8vw, 2.55rem);
+        font-weight: 400;
+        line-height: 0.98;
+      }
+
+      .block-three-tagline {
+        margin: 9px 0 0;
+        color: var(--gold);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.75rem;
+        font-style: italic;
+        line-height: 1;
+      }
+
+      .flow-divider {
+        display: flex;
+        width: 282px;
+        align-items: center;
+        gap: 10px;
+        margin: 32px auto 17px;
+        color: var(--gold);
+      }
+
+      .flow-divider::before,
+      .flow-divider::after {
+        height: 1px;
+        flex: 1;
+        background: #c9a26d;
+        content: "";
+      }
+
+      .flow-divider img {
+        width: 17px;
+        height: 17px;
+        object-fit: contain;
+      }
+
+      .flow-card {
+        overflow: hidden;
+        border: 1px solid #c99043;
+        border-radius: 4px;
+        background: rgb(255 250 244 / 26%);
+      }
+
+      .flow-step {
+        position: relative;
+        display: grid;
+        min-height: 121px;
+        grid-template-columns: 98px 1fr;
+        align-items: center;
+        padding: 7px 10px 7px 9px;
+      }
+
+      .flow-step:not(:last-child) {
+        border-bottom: 1px dotted #c9a26d;
+      }
+
+      .flow-step:not(:last-child)::after {
+        position: absolute;
+        bottom: -8px;
+        left: 50%;
+        width: 17px;
+        height: 17px;
+        background: #f7e9da url("images/flower.svg") center / contain no-repeat;
+        content: "";
+        transform: translateX(-50%);
+      }
+
+      .flow-step-visual {
+        position: relative;
+        display: grid;
+        min-height: 100px;
+        place-items: center;
+      }
+
+      .flow-step-icon {
+        display: block;
+        width: 74px;
+        height: 70px;
+        object-fit: contain;
+      }
+
+      .flow-step-copy h3 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 1.05;
+      }
+
+      .flow-step-copy h3::after {
+        display: block;
+        width: 76px;
+        height: 1px;
+        margin: 8px 0 9px;
+        background: #c99043;
+        content: "";
+      }
+
+      .flow-step-copy p {
+        max-width: 225px;
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.25;
+      }
+
+      .confirmation-divider {
+        margin-top: 18px;
+        margin-bottom: 0;
+      }
+
+      .confirmation-note {
+        margin: 46px 0 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 13px;
+        text-align: center;
+      }
+
+      .block-three-whatsapp {
+        display: flex;
+        margin: 13px auto 0;
+      }
+
+      @media (max-width: 639px) and (max-height: 799px) {
+        .weekly-block-three {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .weekly-block-three .block-three-content {
+          display: flex;
+          min-height: 0;
+          flex: 1;
+          flex-direction: column;
+          row-gap: 10px;
+        }
+
+        .block-three-heading h2 {
+          font-size: clamp(1.6125rem, 7.35vw, 1.9125rem);
+        }
+
+        .block-three-tagline {
+          font-size: 1.3125rem;
+        }
+
+        .weekly-block-three .flow-divider {
+          display: none;
+        }
+
+        .weekly-block-three .flow-card {
+          margin-top: auto;
+          margin-bottom: auto;
+        }
+
+        .weekly-block-three .confirmation-note {
+          margin-top: 0;
+        }
+
+        .weekly-block-three .block-three-whatsapp {
+          margin-top: 13px;
+          margin-bottom: 0;
+        }
+
+        .registration-card .registration-logo {
+          display: none;
+        }
+
+        .registration-card {
+          padding: 14px 18px 10px;
+        }
+
+        .registration-intro {
+          margin-top: 5px;
+        }
+
+        .registration-card .sets-left {
+          height: 28px;
+          margin-top: 6px;
+        }
+
+        .registration-card .order-icon {
+          width: 27px;
+          height: 27px;
+        }
+
+        .registration-card .form-divider {
+          margin: 6px 0;
+        }
+
+        .registration-card .form-info {
+          margin: 4px 0;
+          font-size: 13px;
+        }
+
+        .registration-form input[type="text"],
+        .registration-form input[type="tel"] {
+          height: 34px;
+          margin-top: 5px;
+        }
+
+        .registration-card .form-label {
+          margin-top: 8px;
+          margin-bottom: 3px;
+          font-size: 14px;
+        }
+
+        .registration-card .stepper {
+          height: 30px;
+          margin-bottom: 5px;
+        }
+
+        .registration-card .stepper button,
+        .registration-card .stepper output {
+          height: 30px;
+        }
+
+        .registration-card .choice {
+          min-height: 42px;
+          gap: 5px;
+          padding: 4px;
+          font-size: 12px;
+        }
+
+        .registration-card .choice input {
+          width: 19px;
+          height: 19px;
+        }
+
+        .registration-card .form-actions {
+          margin-top: 8px;
+        }
+
+        .registration-card .form-actions button {
+          height: 31px;
+          font-size: 12px;
+        }
+      }
+
+      @media (max-width: 639px) and (max-height: 799px) {
+        .menu-card-trigger {
+          width: 75vw;
+        }
+
+        .menu-card-trigger .menu-card {
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 639px) {
+        h1 {
+          font-size: clamp(1.72rem, 7.68vw, 2.04rem);
+        }
+
+        .script-copy {
+          font-size: clamp(1.4rem, 6.4vw, 1.76rem);
+        }
+
+        .block-two-content h2 {
+          font-size: clamp(1.6rem, 6.72vw, 1.84rem);
+        }
+
+        .mobile-page .whatsapp-button {
+          width: max-content;
+          min-width: 0;
+          white-space: nowrap;
+        }
+
+        @keyframes mobile-menu-slide-in {
+          from {
+            opacity: 0;
+            transform: translateX(-28px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+
+        body.menu-open {
+          overflow: hidden;
+        }
+
+        .site-menu {
+          align-items: stretch;
+          justify-content: flex-start;
+          padding: 0;
+          background: rgb(2 10 18 / 70%);
+        }
+
+        .site-menu-panel {
+          width: min(82vw, 300px);
+          max-width: none;
+          height: 100%;
+          margin: 0;
+          padding: 24px 18px 20px;
+          background: var(--cream);
+          box-shadow: 12px 0 30px rgb(0 0 0 / 28%);
+          transform: translateX(-100%);
+        }
+
+        .site-menu.is-open .site-menu-panel {
+          transform: translateX(0);
+          animation: mobile-menu-slide-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .site-menu-title {
+          display: none;
+        }
+
+        .site-menu-body {
+          margin-top: 0;
+          overflow: visible;
+          border-radius: 0;
+          background: transparent;
+        }
+
+        .mobile-menu-logo {
+          display: block;
+          width: 112px;
+          height: auto;
+          margin: 0 auto 18px;
+        }
+
+        .site-menu-main {
+          align-items: flex-start;
+          gap: 0;
+          padding: 4px 0 12px;
+          color: #484135;
+          font-size: 17px;
+          letter-spacing: 0.02em;
+        }
+
+        .site-menu nav.site-menu-main a {
+          display: flex;
+          width: 100%;
+          min-height: 52px;
+          align-items: center;
+          justify-content: flex-start;
+          padding: 0 12px;
+          border-bottom: 1px solid #e4d5c3;
+          transition: background-color 180ms ease, color 180ms ease, padding 180ms ease;
+          -webkit-tap-highlight-color: transparent;
+        }
+
+        .site-menu nav.site-menu-main a::after {
+          margin-left: auto;
+          color: #c29052;
+          content: "\2192";
+        }
+
+        .site-menu-social {
+          align-items: flex-start;
+          gap: 0;
+          padding: 14px 12px 16px;
+          color: #786e60;
+          font-size: 13px;
+          letter-spacing: 0.06em;
+        }
+
+        .site-menu nav.site-menu-social a {
+          min-height: 44px;
+          justify-content: flex-start;
+          -webkit-tap-highlight-color: transparent;
+        }
+
+        .menu-footer {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 14px 12px 16px;
+        }
+
+        .menu-footer .site-menu-social {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          padding: 0;
+        }
+
+        .menu-footer .site-menu-social a {
+          display: grid;
+          width: 40px;
+          height: 40px;
+          min-height: 40px;
+          place-items: center;
+          border: 0;
+          border-radius: 0;
+        }
+
+        .menu-footer .site-menu-social img {
+          width: 23px;
+          height: 23px;
+          object-fit: contain;
+        }
+
+        .menu-language-switcher {
+          display: flex;
+          width: 92px;
+          height: 32px;
+          overflow: hidden;
+          border: 1px solid #d6c4a8;
+          border-radius: 10px;
+          color: #ad9777;
+        }
+
+        .menu-language-button {
+          flex: 1;
+          background: transparent;
+          font-size: 13px;
+          color: #777;
+          transition: background-color 160ms ease, color 160ms ease;
+        }
+
+        .menu-language-button + .menu-language-button {
+          border-left: 1px solid #d6c4a8;
+        }
+
+        .menu-language-button[aria-pressed="true"] {
+          background: #c99043;
+          color: white;
+        }
+        .menu-language-button[aria-pressed="false"] {
+          background: #f1eee9;
+          color: #777;
+        }
+
+        .site-menu-image-wrap {
+          display: none;
+        }
+      }
+
+      @media (max-width: 639px) {
+        html {
+          scroll-snap-type: y mandatory;
+        }
+
+        .language-switcher {
+          display: none;
+        }
+
+        .mobile-page {
+          height: 100svh;
+          min-height: 100svh;
+        }
+
+        .weekly-block-two,
+        .weekly-block-three {
+          height: 100dvh;
+          min-height: 100dvh;
+        }
+
+        .site-header {
+          min-height: 48px;
+          padding: 8px 14px 0;
+        }
+
+        .site-header .menu-toggle {
+          width: 34px;
+          height: 31px;
+          margin-right: 16px;
+          gap: 7px;
+          justify-content: center;
+          padding: 0;
+        }
+
+        .site-header .menu-toggle span {
+          width: 34px;
+        }
+
+        .site-header .brand-name {
+          position: relative;
+          top: 3px;
+          font-size: 17.42px;
+        }
+      }
+
+      @media (min-width: 640px) {
+        .mobile-page,
+        .weekly-block-two,
+        .weekly-block-three {
+          display: none;
+        }
+
+        .desktop-message {
+          display: flex;
+          min-height: 100svh;
+          align-items: center;
+          justify-content: center;
+          padding: 32px;
+          text-align: center;
+        }
+
+        .desktop-message div {
+          max-width: 460px;
+        }
+
+        .desktop-message h1 {
+          white-space: normal;
+        }
+
+        .desktop-message p {
+          margin: 16px 0 0;
+          color: #716755;
+          font-size: 16px;
+          line-height: 1.45;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="mobile-page" id="block-1">
+      <header class="site-header">
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="site-menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <span class="brand-name" data-i18n="topbar">ONE BITE IN BANGKOK</span>
+        <div class="language-switcher" aria-label="Language selection">
+          <button
+            class="language-button"
+            type="button"
+            data-language="en"
+            aria-pressed="true"
+          >
+            EN
+          </button>
+          <button
+            class="language-button"
+            type="button"
+            data-language="nl"
+            aria-pressed="false"
+          >
+            NL
+          </button>
+        </div>
+      </header>
+
+      <section class="page-content" aria-labelledby="page-title">
+        <div class="eyebrow">
+          <img src="images/flower.svg" alt="" />
+          <span data-i18n="eyebrow">WEEKLY MENU</span>
+        </div>
+        <h1 id="page-title" data-i18n="title">Fresh Thai flavours,</h1>
+        <p class="script-copy" data-i18n="tagline">Crafted weekly.</p>
+        <div class="ornament" aria-hidden="true">
+          <span></span><img src="images/flower.svg" alt="" /><span></span>
+        </div>
+        <p class="description" data-i18n="description">
+          A rotating Thai menu<br />prepared fresh each week.
+        </p>
+        <a class="whatsapp-button" href="index.html#whatsapp">
+          <span
+            ><img src="images/whatsappb.svg" alt="" /><span data-i18n="whatsapp"
+              >Chat on WhatsApp</span
+            ></span
+          >
+          <span class="whatsapp-arrow" aria-hidden="true">→</span>
+        </a>
+      </section>
+
+      <div class="site-menu" id="site-menu" aria-hidden="true">
+        <div class="site-menu-panel" role="dialog" aria-modal="true">
+          <div class="site-menu-title">
+            <span data-i18n="topbar">ONE BITE IN BANGKOK</span>
+          <button
+            class="menu-close"
+            id="menu-close"
+            type="button"
+            aria-label="Close navigation menu"
+          >
+            ×
+          </button>
+          </div>
+          <div class="site-menu-body">
+          <img class="mobile-menu-logo" src="images/logo-bw.svg" alt="One Bite in Bangkok" />
+          <nav class="site-menu-main" aria-label="Main navigation">
+            <a href="index.html#block-1" data-i18n="navHome">Home</a>
+            <a href="weekly-menu.html" data-i18n="navWeekly">The Weekly Bite</a>
+            <a href="private-dining.html" data-i18n="navPrivate">Private Dining</a>
+            <a href="catering.html" data-i18n="navCatering">Catering</a>
+            <a href="about.html" data-i18n="navAbout">About</a>
+          </nav>
+          <div class="menu-footer">
+            <nav class="site-menu-social" aria-label="Social media">
+              <a href="https://www.instagram.com/onebiteinbkk/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="images/instagram2.svg" alt="" /></a>
+              <a href="https://www.facebook.com/p/One-bite-in-Bangkok-afhaal-100088665402753/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="images/facebook.svg" alt="" /></a>
+              <a href="https://wa.me/31627202266" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="images/whatsapp.svg" alt="" /></a>
+            </nav>
+            <div class="menu-language-switcher" aria-label="Language selection">
+              <button class="language-button menu-language-button" type="button" data-language="en" aria-pressed="true">EN</button>
+              <button class="language-button menu-language-button" type="button" data-language="nl" aria-pressed="false">NL</button>
+            </div>
+          </div>
+          <div class="site-menu-image-wrap">
+            <div
+              class="site-menu-image"
+              id="menu-image"
+              style="background-image: url('images/menu1.webp')"
+              aria-label="Thai food"
+              role="img"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <section class="weekly-block-two" id="block-2" aria-labelledby="block-two-title">
+      <header class="site-header block-two-header">
+        <button
+          class="menu-toggle"
+          id="block-two-menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="site-menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <span class="brand-name" data-i18n="topbar">ONE BITE IN BANGKOK</span>
+        <div class="language-switcher" aria-label="Language selection">
+          <button
+            class="language-button"
+            type="button"
+            data-language="en"
+            aria-pressed="true"
+          >
+            EN
+          </button>
+          <button
+            class="language-button"
+            type="button"
+            data-language="nl"
+            aria-pressed="false"
+          >
+            NL
+          </button>
+        </div>
+      </header>
+
+      <div class="block-two-content">
+        <div class="how-it-works">
+          <img src="images/flower.svg" alt="" />
+          <span data-i18n="howItWorks">HOW IT WORKS</span>
+        </div>
+        <h2 id="block-two-title">
+          <span data-i18n="chooseYour">Choose your</span>
+          <span data-i18n="weeklySet">weekly set</span>
+        </h2>
+        <p class="block-two-lede" data-i18n="blockTwoDescription">
+          A new Thai menu, crafted fresh each week for you
+        </p>
+        <button
+          class="menu-card-trigger"
+          id="menu-card-trigger"
+          type="button"
+          aria-label="View this week's menu full screen"
+          aria-controls="menu-image-modal"
+        >
+          <img
+            class="menu-card"
+            src="images/menuthisweek.webp"
+            alt="One Bite menu for this week"
+          />
+        </button>
+        <p class="prepared-note" data-i18n="preparedNote">
+          Freshly prepared in Eindhoven
+        </p>
+        <button class="register-button" id="register-menu" type="button">
+          <img class="register-icon" src="images/icon_register.svg" alt="" />
+          <span data-i18n="registerMenu">Register this menu</span>
+        </button>
+      </div>
+    </section>
+
+    <div
+      class="registration-modal"
+      id="registration-modal"
+      aria-hidden="true"
+    >
+      <div
+        class="registration-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="registration-title"
+      >
+        <img class="registration-logo" src="images/onebitelogo.svg" alt="One Bite" />
+        <h2 id="registration-title" data-i18n="registrationTitle">
+          Register this menu
+        </h2>
+        <p class="registration-intro" data-i18n="registrationIntro">
+          Registration request only - we&rsquo;ll confirm via WhatsApp.
+        </p>
+        <div class="sets-left">
+          <img class="sets-icon" src="images/icon_seat_w.svg" alt="" />
+          <span data-i18n="setsLeft">7 of 10 sets left</span>
+        </div>
+
+        <div class="form-divider" aria-hidden="true"><span>❖</span></div>
+        <div class="form-info">
+          <img class="order-icon" src="images/icon_order.svg" alt="" />
+          <span data-i18n="preOrder">Pre-order before Wednesday 18:00</span>
+        </div>
+        <div class="form-info">
+          <img class="order-icon" src="images/icon_order2.svg" alt="" />
+          <span data-i18n="menuDate">Menu for 26 Thursday 2026</span>
+        </div>
+        <div class="form-divider" aria-hidden="true"><span>❖</span></div>
+
+        <form class="registration-form" id="registration-form">
+          <input
+            type="text"
+            name="name"
+            autocomplete="name"
+            data-i18n="namePlaceholder"
+            data-i18n-attr="placeholder"
+            placeholder="Your name"
+            required
+          />
+          <input
+            type="tel"
+            name="phone"
+            autocomplete="tel"
+            data-i18n="phonePlaceholder"
+            data-i18n-attr="placeholder"
+            placeholder="Phone / WhatsApp"
+            required
+          />
+
+          <label class="form-label" for="sets" data-i18n="numberOfSets">Number of sets</label>
+          <div class="stepper">
+            <button id="sets-minus" type="button" aria-label="Decrease number of sets">−</button>
+            <output id="sets" for="sets-minus sets-plus">1</output>
+            <button id="sets-plus" type="button" aria-label="Increase number of sets">+</button>
+          </div>
+
+          <span class="form-label" data-i18n="preferredSide">Preferred side</span>
+          <div class="choice-grid">
+            <label class="choice">
+              <input type="radio" name="side" value="rice" checked />
+              <span data-i18n="rice">Rice</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="side" value="fried-rice" />
+              <span data-i18n="friedRice">Fried rice<br />with egg</span>
+            </label>
+          </div>
+
+          <span class="form-label" data-i18n="extraSoup">Add extra soup?</span>
+          <div class="choice-grid">
+            <label class="choice">
+              <input type="radio" name="soup" value="yes" checked />
+              <span data-i18n="yes">Yes</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="soup" value="no" />
+              <span data-i18n="no">No</span>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button class="cancel-button" id="cancel-registration" type="button" data-i18n="cancel">
+              Cancel
+            </button>
+            <button class="submit-button" type="submit" data-i18n="submitRegistration">
+              Submit registration
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="menu-image-modal" id="menu-image-modal" aria-hidden="true">
+      <img src="images/menuthisweek.webp" alt="One Bite menu for this week" />
+    </div>
+
+    <section class="weekly-block-three" id="block-3" aria-labelledby="block-three-title">
+      <header class="site-header">
+        <button
+          class="menu-toggle"
+          id="block-three-menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="site-menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <span class="brand-name" data-i18n="topbar">ONE BITE IN BANGKOK</span>
+        <div class="language-switcher" aria-label="Language selection">
+          <button
+            class="language-button"
+            type="button"
+            data-language="en"
+            aria-pressed="true"
+          >
+            EN
+          </button>
+          <button
+            class="language-button"
+            type="button"
+            data-language="nl"
+            aria-pressed="false"
+          >
+            NL
+          </button>
+        </div>
+      </header>
+
+      <div class="block-three-content">
+        <div class="block-three-heading">
+          <div class="how-it-works">
+            <img src="images/flower.svg" alt="" />
+            <span data-i18n="howItWorks">HOW IT WORKS</span>
+          </div>
+          <h2 id="block-three-title" data-i18n="blockThreeTitle">
+            From registration<br />to your table.
+          </h2>
+          <p class="block-three-tagline" data-i18n="blockThreeTagline">
+            Simple, fast &amp; personal
+          </p>
+        </div>
+
+        <div class="flow-divider" aria-hidden="true">
+          <span></span><img src="images/flower.svg" alt="" /><span></span>
+        </div>
+
+        <div class="flow-card">
+          <article class="flow-step">
+            <div class="flow-step-visual">
+              <img
+                class="flow-step-icon"
+                src="images/icon_menu_flow1.svg"
+                alt=""
+              />
+            </div>
+            <div class="flow-step-copy">
+              <h3 data-i18n="flowTitle1">Register your set</h3>
+              <p data-i18n="flowDescription1">
+                Choose number of sets,<br />preferred side, and extra soup.
+              </p>
+            </div>
+          </article>
+          <article class="flow-step">
+            <div class="flow-step-visual">
+              <img
+                class="flow-step-icon"
+                src="images/icon_menu_flow2.svg"
+                alt=""
+              />
+            </div>
+            <div class="flow-step-copy">
+              <h3 data-i18n="flowTitle2">We confirm on WhatsApp</h3>
+              <p data-i18n="flowDescription2">
+                Registration request only - we&rsquo;ll<br />
+                confirm availability via WhatsApp.
+              </p>
+            </div>
+          </article>
+          <article class="flow-step">
+            <div class="flow-step-visual">
+              <img
+                class="flow-step-icon"
+                src="images/icon_menu_flow3.svg"
+                alt=""
+              />
+            </div>
+            <div class="flow-step-copy">
+              <h3 data-i18n="flowTitle3">Pickup or delivery details</h3>
+              <p data-i18n="flowDescription3">
+                Receive the final details after<br />confirmation.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="flow-divider confirmation-divider" aria-hidden="true">
+          <span></span><img src="images/flower.svg" alt="" /><span></span>
+        </div>
+        <p class="confirmation-note" data-i18n="confirmationNote">
+          Registration is only complete after confirmation.
+        </p>
+        <a class="whatsapp-button block-three-whatsapp" href="index.html#whatsapp">
+          <span
+            ><img src="images/whatsappb.svg" alt="" /><span data-i18n="whatsapp"
+              >Chat on WhatsApp</span
+            ></span
+          >
+          <span class="whatsapp-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="desktop-message" aria-labelledby="desktop-title">
+      <div>
+        <h1 id="desktop-title" data-i18n="desktopTitle">Weekly Menu</h1>
+        <p data-i18n="desktopMessage">
+          The Tablet / PC version is currently being created.
+        </p>
+      </div>
+    </section>
+
+    <script>
+      const menu = document.querySelector("#site-menu");
+      const menuToggle = document.querySelector("#menu-toggle");
+      const blockTwoMenuToggle = document.querySelector("#block-two-menu-toggle");
+      const blockThreeMenuToggle = document.querySelector("#block-three-menu-toggle");
+      const menuClose = document.querySelector("#menu-close");
+      const menuImage = document.querySelector("#menu-image");
+      const registrationModal = document.querySelector("#registration-modal");
+      const registerMenu = document.querySelector("#register-menu");
+      const cancelRegistration = document.querySelector("#cancel-registration");
+      const registrationForm = document.querySelector("#registration-form");
+      const menuCardTrigger = document.querySelector("#menu-card-trigger");
+      const menuImageModal = document.querySelector("#menu-image-modal");
+      const setsOutput = document.querySelector("#sets");
+      const blocks = [
+        document.querySelector("#block-1"),
+        document.querySelector("#block-2"),
+        document.querySelector("#block-3"),
+      ];
+      let selectedSets = 1;
+      let isBlockScrolling = false;
+
+      function closeMenu() {
+        menu.classList.remove("is-open");
+        menu.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("menu-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        blockTwoMenuToggle.setAttribute("aria-expanded", "false");
+        blockThreeMenuToggle.setAttribute("aria-expanded", "false");
+      }
+
+      function openMenu(toggle) {
+        const imageNumber = Math.floor(Math.random() * 5) + 1;
+        menuImage.style.backgroundImage = `url('images/menu${imageNumber}.webp')`;
+        menu.classList.add("is-open");
+        menu.setAttribute("aria-hidden", "false");
+        document.body.classList.add("menu-open");
+        toggle.setAttribute("aria-expanded", "true");
+      }
+
+      menuToggle.addEventListener("click", () => openMenu(menuToggle));
+      blockTwoMenuToggle.addEventListener("click", () => openMenu(blockTwoMenuToggle));
+      blockThreeMenuToggle.addEventListener("click", () => openMenu(blockThreeMenuToggle));
+      menuClose.addEventListener("click", closeMenu);
+      menu.addEventListener("click", (event) => {
+        if (event.target === menu) closeMenu();
+      });
+      menu.querySelectorAll("a").forEach((link) =>
+        link.addEventListener("click", closeMenu),
+      );
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          if (menuImageModal.classList.contains("is-open")) {
+            closeMenuImage();
+          } else if (registrationModal.classList.contains("is-open")) {
+            closeRegistration();
+          } else {
+            closeMenu();
+          }
+          return;
+        }
+        const downKeys = ["ArrowDown", "PageDown"];
+        const upKeys = ["ArrowUp", "PageUp"];
+        if (![...downKeys, ...upKeys].includes(event.key)) return;
+        if (menu.classList.contains("is-open") || registrationModal.classList.contains("is-open") || menuImageModal.classList.contains("is-open")) return;
+        event.preventDefault();
+        scrollToBlock(downKeys.includes(event.key) ? 1 : -1);
+      });
+
+      function currentBlockIndex() {
+        return blocks.reduce((closestIndex, block, index) => {
+          const closest = blocks[closestIndex].getBoundingClientRect();
+          const candidate = block.getBoundingClientRect();
+          return Math.abs(candidate.top) < Math.abs(closest.top)
+            ? index
+            : closestIndex;
+        }, 0);
+      }
+
+      function scrollToBlock(direction) {
+        const currentIndex = currentBlockIndex();
+        const nextIndex = Math.max(
+          0,
+          Math.min(blocks.length - 1, currentIndex + direction),
+        );
+        if (nextIndex === currentIndex || isBlockScrolling) return;
+        isBlockScrolling = true;
+        blocks[nextIndex].scrollIntoView({ behavior: "smooth" });
+        window.setTimeout(() => {
+          isBlockScrolling = false;
+        }, 700);
+      }
+
+      window.addEventListener(
+        "wheel",
+        (event) => {
+          if (Math.abs(event.deltaY) < 8) return;
+          if (menu.classList.contains("is-open") || registrationModal.classList.contains("is-open") || menuImageModal.classList.contains("is-open")) return;
+          event.preventDefault();
+          scrollToBlock(event.deltaY > 0 ? 1 : -1);
+        },
+        { passive: false },
+      );
+
+      function closeRegistration() {
+        registrationModal.classList.remove("is-open");
+        registrationModal.setAttribute("aria-hidden", "true");
+      }
+
+      function closeMenuImage() {
+        menuImageModal.classList.remove("is-open");
+        menuImageModal.setAttribute("aria-hidden", "true");
+      }
+
+      menuCardTrigger.addEventListener("click", () => {
+        menuImageModal.classList.add("is-open");
+        menuImageModal.setAttribute("aria-hidden", "false");
+      });
+      menuImageModal.addEventListener("click", (event) => {
+        if (event.target === menuImageModal) closeMenuImage();
+      });
+
+      registerMenu.addEventListener("click", () => {
+        registrationModal.classList.add("is-open");
+        registrationModal.setAttribute("aria-hidden", "false");
+      });
+      cancelRegistration.addEventListener("click", closeRegistration);
+      registrationModal.addEventListener("click", (event) => {
+        if (event.target === registrationModal) closeRegistration();
+      });
+      registrationForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+      });
+      document.querySelector("#sets-minus").addEventListener("click", () => {
+        selectedSets = Math.max(1, selectedSets - 1);
+        setsOutput.value = selectedSets;
+        setsOutput.textContent = selectedSets;
+      });
+      document.querySelector("#sets-plus").addEventListener("click", () => {
+        selectedSets = Math.min(7, selectedSets + 1);
+        setsOutput.value = selectedSets;
+        setsOutput.textContent = selectedSets;
+      });
+
+      const translations = {
+        en: {
+          topbar: "ONE BITE IN BANGKOK",
+          eyebrow: "WEEKLY MENU",
+          title: "Fresh Thai flavours,",
+          tagline: "Crafted weekly.",
+          description: "A rotating Thai menu<br>prepared fresh each week.",
+          whatsapp: "Chat on WhatsApp",
+          navWeekly: "The Weekly Bite",
+          howItWorks: "HOW IT WORKS",
+          chooseYour: "Choose your",
+          weeklySet: "weekly set",
+          blockTwoDescription: "A new Thai menu, crafted fresh each week for you",
+          setsLeft: "7 of 10 sets left",
+          preparedNote: "Freshly prepared in Eindhoven",
+          registerMenu: "Register this menu",
+          registrationTitle: "Register this menu",
+          registrationIntro: "Registration request only - we&rsquo;ll confirm via WhatsApp.",
+          preOrder: "Pre-order before Wednesday 18:00",
+          menuDate: "Menu for 26 Thursday 2026",
+          namePlaceholder: "Your name",
+          phonePlaceholder: "Phone / WhatsApp",
+          numberOfSets: "Number of sets",
+          preferredSide: "Preferred side",
+          rice: "Rice",
+          friedRice: "Fried rice<br>with egg",
+          extraSoup: "Add extra soup?",
+          yes: "Yes",
+          no: "No",
+          cancel: "Cancel",
+          submitRegistration: "Submit registration",
+          blockThreeTitle: "From registration<br>to your table.",
+          blockThreeTagline: "Simple, fast &amp; personal",
+          flowTitle1: "Register your set",
+          flowDescription1: "Choose number of sets,<br>preferred side, and extra soup.",
+          flowTitle2: "We confirm on WhatsApp",
+          flowDescription2: "Registration request only - we&rsquo;ll<br>confirm availability via WhatsApp.",
+          flowTitle3: "Pickup or delivery details",
+          flowDescription3: "Receive the final details after<br>confirmation.",
+          confirmationNote: "Registration is only complete after confirmation.",
+          desktopTitle: "Weekly Menu",
+          desktopMessage: "The Tablet / PC version is currently being created.",
+        },
+        nl: {
+          topbar: "ONE BITE IN BANGKOK",
+          eyebrow: "WEEKMENU",
+          title: "Verse Thaise smaken,",
+          tagline: "Elke week ambachtelijk.",
+          description: "Een wisselend Thais menu<br>elke week vers bereid.",
+          whatsapp: "Chat op WhatsApp",
+          navWeekly: "The Weekly Bite",
+          howItWorks: "HOE HET WERKT",
+          chooseYour: "Kies jouw",
+          weeklySet: "weekmenu",
+          blockTwoDescription: "Een nieuw Thais menu, elke week vers voor jou bereid",
+          setsLeft: "7 van 10 plaatsen over",
+          preparedNote: "Vers bereid in Eindhoven",
+          registerMenu: "Registreer dit menu",
+          registrationTitle: "Registreer dit menu",
+          registrationIntro: "Alleen een aanvraag - we bevestigen via WhatsApp.",
+          preOrder: "Bestel vóór woensdag 18:00",
+          menuDate: "Menu voor donderdag 26 2026",
+          namePlaceholder: "Je naam",
+          phonePlaceholder: "Telefoon / WhatsApp",
+          numberOfSets: "Aantal menu's",
+          preferredSide: "Bijgerecht naar keuze",
+          rice: "Rijst",
+          friedRice: "Gebakken rijst<br>met ei",
+          extraSoup: "Extra soep toevoegen?",
+          yes: "Ja",
+          no: "Nee",
+          cancel: "Annuleren",
+          submitRegistration: "Registratie versturen",
+          blockThreeTitle: "Van registratie<br>tot aan je tafel.",
+          blockThreeTagline: "Eenvoudig, snel &amp; persoonlijk",
+          flowTitle1: "Registreer je menu",
+          flowDescription1: "Kies het aantal menu's,<br>bijgerecht en extra soep.",
+          flowTitle2: "We bevestigen via WhatsApp",
+          flowDescription2: "Alleen een aanvraag - we bevestigen<br>de beschikbaarheid via WhatsApp.",
+          flowTitle3: "Ophaal- of bezorggegevens",
+          flowDescription3: "Ontvang de laatste details na<br>de bevestiging.",
+          confirmationNote: "De registratie is pas compleet na bevestiging.",
+          desktopTitle: "Weekmenu",
+          desktopMessage: "De Tablet / PC-versie wordt momenteel gemaakt.",
+        },
+      };
+
+      document.querySelectorAll(".language-button").forEach((button) =>
+        button.addEventListener("click", () => {
+          const language = button.dataset.language;
+          document.documentElement.lang = language;
+          document.querySelectorAll("[data-i18n]").forEach((element) => {
+            element.innerHTML = translations[language][element.dataset.i18n];
+          });
+          document.querySelectorAll("[data-i18n-attr]").forEach((element) => {
+            const attribute = element.dataset.i18nAttr;
+            element.setAttribute(attribute, translations[language][element.dataset.i18n]);
+          });
+          document.querySelectorAll(".language-button").forEach((item) => {
+            item.setAttribute("aria-pressed", item === button);
+          });
+        }),
+      );
+    </script>
+  </body>
+</html>
