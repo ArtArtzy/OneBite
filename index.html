@@ -270,6 +270,7 @@
           font-size: 18px;
         }
         #block-2 {
+          --weekly-mobile-card-width: 205px;
           display: block;
           position: relative;
           height: 100dvh;
@@ -948,7 +949,7 @@
         }
         #block-2 .weekly-carousel {
           width: 100vw;
-          margin: 56px 0 0 -20px;
+          margin: 24px 0 0 -20px;
           overflow-x: auto;
           overscroll-behavior-x: contain;
           scrollbar-width: none;
@@ -961,11 +962,12 @@
           display: flex;
           width: max-content;
           gap: 9px;
-          padding: 0 calc((100vw - 205px) / 2);
+          padding: 0 calc((100vw - var(--weekly-mobile-card-width)) / 2);
         }
         #block-2 .weekly-menu-image {
-          width: 205px;
-          flex: 0 0 205px;
+          width: var(--weekly-mobile-card-width);
+          max-width: 80vw;
+          flex: 0 0 var(--weekly-mobile-card-width);
           border-radius: 8px;
           scroll-snap-align: center;
           opacity: 0.78;
@@ -990,7 +992,7 @@
         #block-2 .weekly-swipe-hint {
           position: absolute;
           right: 0;
-          bottom: 20px;
+          bottom: max(24px, calc(env(safe-area-inset-bottom) + 14px));
           left: 0;
           display: flex;
           margin: 0;
@@ -1609,7 +1611,8 @@
         }
 
         #block-2 .weekly-swipe-hint {
-          display: none;
+          bottom: max(16px, calc(env(safe-area-inset-bottom) + 10px));
+          display: flex;
         }
 
         #block-4 .catering-title {
@@ -1626,7 +1629,6 @@
           max-width: none;
           margin-right: 0;
           margin-left: 0;
-          content: url("images/home-catering-small.webp");
         }
       }
       /* Contact block refresh */
@@ -1916,6 +1918,201 @@
           margin-top: 12px;
           padding: 11px 18px;
           white-space: nowrap;
+        }
+
+      }
+
+      @media (max-width: 639px) {
+        #block-6 .contact-content {
+          transform: translateY(-15px);
+        }
+
+        #block-4 .block-four-content {
+          display: grid;
+          height: calc(100dvh - 86px);
+          grid-template-rows: auto minmax(0, 1fr);
+          align-content: stretch;
+          gap: 0;
+        }
+
+        #block-4 .catering-image {
+          align-self: center;
+          justify-self: center;
+          margin-top: 0;
+          margin-bottom: 0;
+        }
+
+        #block-6 .contact-title {
+          font-size: 1.6875rem;
+        }
+
+        #block-6 .contact-whatsapp-button {
+          grid-template-columns: 45px minmax(0, 1fr) 40px;
+          width: calc(100% + 32px);
+          max-width: none;
+          min-height: 66px;
+          margin-right: -16px;
+          margin-left: -16px;
+          padding: 8px 12px;
+          gap: 8px;
+        }
+
+        #block-6 .whatsapp-icon-circle {
+          width: 45px;
+          height: 45px;
+        }
+
+        #block-6 .whatsapp-icon-circle img {
+          width: 31px;
+          height: 31px;
+        }
+
+        #block-6 .whatsapp-title {
+          font-size: 1.1rem;
+        }
+
+        #block-6 .whatsapp-number {
+          font-size: 0.8085rem;
+        }
+
+        #block-6 .whatsapp-arrow-circle {
+          display: grid;
+          width: auto;
+          height: auto;
+          border: 0;
+          border-radius: 0;
+          font-size: 1.075rem;
+          font-weight: 700;
+        }
+
+        #block-6 .contact-list-new .contact-item,
+        #block-6 .contact-list-new .contact-item:nth-child(even),
+        #block-6 .contact-list-new .contact-item:nth-child(n + 3) {
+          min-height: 104px;
+          padding: 14px 18px;
+        }
+
+        #block-6 .contact-list-new {
+          width: calc(100% + 32px);
+          margin-left: -16px;
+          margin-right: -16px;
+          border: 1.5px solid rgba(191, 137, 73, 0.28);
+          border-radius: 16px;
+          background: rgba(255, 255, 255, 0.22);
+          box-shadow: 0 4px 12px rgba(130, 89, 39, 0.08);
+        }
+
+        #block-6 .contact-list-new .contact-item,
+        #block-6 .contact-list-new .contact-item:nth-child(even),
+        #block-6 .contact-list-new .contact-item:nth-child(n + 3) {
+          grid-template-columns: 68px minmax(0, 1fr) 22px;
+          grid-template-rows: auto;
+          align-items: center;
+          min-height: 95px;
+          gap: 5px;
+          padding: 10px 18px;
+        }
+
+        #block-6 .contact-row-icon,
+        #block-6 .contact-row-icon svg {
+          width: 68px;
+          height: 68px;
+        }
+
+        #block-6 .contact-row-title {
+          font-size: 1.1rem;
+        }
+
+        #block-6 .contact-row-value {
+          font-size: calc(1.05rem - 2px);
+        }
+
+        #block-6 .contact-row-copy {
+          align-self: center;
+          height: auto;
+          justify-content: center;
+          transform: translateY(7px);
+        }
+
+        #block-6 .contact-row-arrow {
+          font-size: 2.25rem;
+        }
+      }
+
+      @keyframes mobile-block-rise {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 18px, 0);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0);
+        }
+      }
+
+      @keyframes mobile-contact-rise {
+        from {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(-15px);
+        }
+      }
+
+      @media (max-width: 639px) {
+        html.mobile-motion-ready #block-2 .block-two-content,
+        html.mobile-motion-ready #block-3 .private-dining-content,
+        html.mobile-motion-ready #block-4 .block-four-content,
+        html.mobile-motion-ready #block-5 .story-content {
+          opacity: 0;
+          transform: translate3d(0, 18px, 0);
+          will-change: opacity, transform;
+        }
+
+        html.mobile-motion-ready #block-2.mobile-block-visible .block-two-content,
+        html.mobile-motion-ready #block-3.mobile-block-visible .private-dining-content,
+        html.mobile-motion-ready #block-4.mobile-block-visible .block-four-content,
+        html.mobile-motion-ready #block-5.mobile-block-visible .story-content {
+          animation: mobile-block-rise 650ms cubic-bezier(0.22, 1, 0.36, 1)
+            both;
+        }
+
+        html.mobile-motion-ready #block-6 .contact-content {
+          opacity: 0;
+          will-change: opacity, transform;
+        }
+
+        html.mobile-motion-ready #block-6.mobile-block-visible .contact-content {
+          animation: mobile-contact-rise 650ms cubic-bezier(0.22, 1, 0.36, 1)
+            both;
+        }
+      }
+
+      @media (max-width: 639px) and (prefers-reduced-motion: reduce) {
+        html.mobile-motion-ready #block-2 .block-two-content,
+        html.mobile-motion-ready #block-3 .private-dining-content,
+        html.mobile-motion-ready #block-4 .block-four-content,
+        html.mobile-motion-ready #block-5 .story-content,
+        html.mobile-motion-ready #block-6 .contact-content {
+          opacity: 1;
+          transform: none;
+          animation: none;
+        }
+
+        html.mobile-motion-ready #block-6 .contact-content {
+          transform: translateY(-15px);
+        }
+      }
+
+      @media (max-width: 639px) {
+        #block-3 > .private-dining-overlay {
+          background: transparent;
+        }
+
+        #block-2 .weekly-swipe-hint {
+          display: none;
         }
       }
     </style>
@@ -2220,13 +2417,13 @@
               </button>
             </div>
           </div>
-          <div
-            class="weekly-swipe-hint hidden"
-            aria-hidden="true"
-            data-i18n="swipeHint"
-          >
-            SWIPE TO EXPLORE
-          </div>
+        </div>
+        <div
+          class="weekly-swipe-hint hidden"
+          aria-hidden="true"
+          data-i18n="swipeHint"
+        >
+          SWIPE TO EXPLORE
         </div>
       </section>
       <section
@@ -2389,7 +2586,7 @@
               data-i18n="storyTitle"
               class="story-title mt-8 font-display text-[clamp(2.9rem,5vw,4.1rem)] leading-[0.95] tracking-[0.03em] text-cream"
             >
-              FROM BANGKOK,
+              From Bangkok,
             </h2>
             <p
               data-i18n="storyTagline"
@@ -2497,7 +2694,7 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              <img src="images/instagram.svg" alt="" class="contact-row-icon" />
+              <img src="images/ig.png" alt="" class="contact-row-icon" />
               <span class="contact-row-copy">
                 <span class="contact-row-title" data-i18n="contactInstagram">INSTAGRAM</span>
                 <span class="contact-row-value">@onebiteinbkk</span>
@@ -2510,7 +2707,7 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              <img src="images/facebook.svg" alt="" class="contact-row-icon" />
+              <img src="images/facebook.png" alt="" class="contact-row-icon" />
               <span class="contact-row-copy">
                 <span class="contact-row-title" data-i18n="contactFacebook">FACEBOOK</span>
                 <span class="contact-row-value">One Bite in Bangkok</span>
@@ -2518,12 +2715,7 @@
               <span class="contact-row-arrow" aria-hidden="true">&rsaquo;</span>
             </a>
             <a class="contact-item no-underline" href="tel:+31627202266">
-              <span class="contact-row-icon contact-phone-icon" aria-hidden="true">
-                <svg viewBox="0 0 50 50" role="img">
-                  <circle cx="25" cy="25" r="24" />
-                  <path d="M17.8 12.7c1-.6 2.2-.3 2.8.7l2.4 4.1c.5.9.4 2-.3 2.7l-1.8 1.8c1.3 2.7 3.1 4.6 5.8 5.8l1.8-1.8c.7-.7 1.8-.8 2.7-.3l4.1 2.4c1 .6 1.3 1.8.7 2.8l-1.2 2c-.8 1.4-2.4 2.2-4 1.9-4.6-.8-8.6-3-11.9-6.3s-5.5-7.3-6.3-11.9c-.3-1.6.5-3.2 1.9-4l2-1.2Z" />
-                </svg>
-              </span>
+              <img src="images/tel.png" alt="" class="contact-row-icon" />
               <span class="contact-row-copy">
                 <span class="contact-row-title" data-i18n="contactCall">CALL</span>
                 <span class="contact-row-value">+31 6 27202266</span>
@@ -2531,12 +2723,7 @@
               <span class="contact-row-arrow" aria-hidden="true">&rsaquo;</span>
             </a>
             <a class="contact-item no-underline" href="mailto:onebiteinbkk@gmail.com">
-              <span class="contact-row-icon contact-email-icon" aria-hidden="true">
-                <svg viewBox="0 0 50 50" role="img">
-                  <circle cx="25" cy="25" r="24" />
-                  <path d="M12 16.5h26v17H12v-17Zm2.8 2.8v11.4h20.4V19.3H14.8Zm.4-.4 9.8 7.1 9.8-7.1 1.6 2.2-11.4 8.2-11.4-8.2 1.6-2.2Z" />
-                </svg>
-              </span>
+              <img src="images/mail.png" alt="" class="contact-row-icon" />
               <span class="contact-row-copy">
                 <span class="contact-row-title" data-i18n="contactEmail">EMAIL</span>
                 <span class="contact-row-value">onebiteinbkk@gmail.com</span>
@@ -2633,6 +2820,17 @@
 
     <script>
       const blocks = [...document.querySelectorAll(".scroll-block")];
+      document.documentElement.classList.add("mobile-motion-ready");
+      const mobileMotionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting)
+              entry.target.classList.add("mobile-block-visible");
+          });
+        },
+        { threshold: 0.35 },
+      );
+      blocks.forEach((block) => mobileMotionObserver.observe(block));
       const topbar = document.querySelector("#topbar");
       const menuLines = document.querySelectorAll(".menu-line");
       const languageSwitcher = document.querySelector("#language-switcher");
@@ -2821,6 +3019,46 @@
         ),
       );
 
+      const weeklyMobileMedia = window.matchMedia("(max-width: 639px)");
+      const weeklyImageWidthRatio = 286 / 508;
+      function updateWeeklyMobileCardSize() {
+        const weeklyBlock = document.querySelector("#block-2");
+        if (!weeklyBlock) return;
+        if (!weeklyMobileMedia.matches) {
+          weeklyBlock.style.removeProperty("--weekly-mobile-card-width");
+          return;
+        }
+
+        const weeklyIntro = weeklyBlock.querySelector(".weekly-intro");
+        const weeklyCarousel = weeklyBlock.querySelector(".weekly-carousel");
+        if (!weeklyIntro || !weeklyCarousel) return;
+
+        const blockStyle = window.getComputedStyle(weeklyBlock);
+        const carouselStyle = window.getComputedStyle(weeklyCarousel);
+        const verticalPadding =
+          Number.parseFloat(blockStyle.paddingTop) +
+          Number.parseFloat(blockStyle.paddingBottom);
+        const carouselGap = Number.parseFloat(carouselStyle.marginTop);
+        const availableImageHeight = Math.max(
+          0,
+          weeklyBlock.clientHeight -
+            verticalPadding -
+            weeklyIntro.offsetHeight -
+            carouselGap,
+        );
+        const cardWidth = Math.min(
+          window.innerWidth * 0.8,
+          availableImageHeight * weeklyImageWidthRatio,
+        );
+        weeklyBlock.style.setProperty(
+          "--weekly-mobile-card-width",
+          `${Math.floor(cardWidth * 10) / 10}px`,
+        );
+      }
+
+      let refreshWeeklyCarouselLayout = updateWeeklyMobileCardSize;
+      updateWeeklyMobileCardSize();
+
       function setupResponsiveWeeklyCarousel() {
         if (!window.matchMedia("(max-width: 1023px)").matches) return;
         const carousel = document.querySelector(".weekly-carousel");
@@ -2870,7 +3108,23 @@
           setActiveCard();
         };
 
-        requestAnimationFrame(() => moveTo(1));
+        refreshWeeklyCarouselLayout = () => {
+          updateWeeklyMobileCardSize();
+          window.requestAnimationFrame(() => {
+            const allCards = getAllCards();
+            const activeIndex = allCards.findIndex((card) =>
+              card.classList.contains("is-active"),
+            );
+            moveTo(activeIndex >= 0 ? activeIndex : 1);
+          });
+        };
+
+        requestAnimationFrame(() => refreshWeeklyCarouselLayout());
+        window.addEventListener("resize", refreshWeeklyCarouselLayout);
+        window.addEventListener(
+          "orientationchange",
+          refreshWeeklyCarouselLayout,
+        );
         carousel.addEventListener("scroll", () => {
           const activeIndex = setActiveCard();
           window.clearTimeout(resetTimer);
@@ -2971,7 +3225,7 @@
             'Thoughtfully prepared Thai dishes for<br class="hidden lg:block" /> celebrations, gatherings and special occasions.',
           cateringButton: "Discover Catering",
           storyLabel: "OUR STORY",
-          storyTitle: "FROM BANGKOK,",
+          storyTitle: "From Bangkok,",
           storyTagline: "with heart.",
           storyBody1:
             'One Bite in Bangkok began with a simple belief:<br class="hidden lg:block" /> great Thai food brings people together.',
@@ -2979,8 +3233,8 @@
             'We bring authentic Thai flavours to Eindhoven<br class="hidden lg:block" /> through weekly menus, private dining,<br class="hidden lg:block" /> and unforgettable moments shared.',
           storyButton: "Read Our Story",
           contactLabel: "CONTACT",
-          contactTitle: "We’re here to help.",
-          contactSubtitle: "We’d love to hear from you.",
+          contactTitle: "We&rsquo;re here to help.",
+          contactSubtitle: "We&rsquo;d love to hear from you.",
           whatsapp: "Chat on WhatsApp",
           contactInstagram: "INSTAGRAM",
           contactFacebook: "FACEBOOK",
@@ -2989,33 +3243,33 @@
           contactKvn: "KVN NUMBER",
           contactArea: "SERVICE AREA",
           contactWhatsapp: "WHATSAPP",
-          contactHelp: "We’re here to help.",
+          contactHelp: "We&rsquo;re here to help.",
         },
         nl: {
           topbar: "ONE BITE IN BANGKOK",
-          subtitle: "Thaise weekmenu's &amp; private dining<br> in Eindhoven.",
+          subtitle: "Drie manieren om Bangkok thuis in Eindhoven te beleven: weekmenu's, private dining &amp; catering.",
           button: "Ontmoet de chef",
           navHome: "Home",
           navWeekly: "The Weekly Bite",
-          navPrivate: "Privé dining",
+          navPrivate: "Priv&eacute; dining",
           navCatering: "Catering",
           navAbout: "Over ons",
           socialInstagram: "INSTAGRAM",
           socialFacebook: "FACEBOOK",
           socialWhatsapp: "WHATSAPP",
           heroTitle:
-            'Bangkok,<br class="hidden sm:block" /><span class="text-gold">thuis.</span>',
+            'Bangkok, <br class="hidden sm:block" /><span class="text-gold">thuis.</span>',
           weeklyLabel: "WEEKMENU",
           weeklyTitle: "Verse Thaise<br />smaken,",
           weeklyTagline: "Wekelijks vers bereid.",
           weeklyButton: "Ontdek The Weekly Bite",
           swipeHint: "VEEG OM TE BEKIJKEN",
-          privateLabel: "PRIVÉ DINING",
-          privateTitle: "Thais privé dineren,",
+          privateLabel: "PRIV&Eacute; DINING",
+          privateTitle: "Priv&eacute; Thais dineren,",
           privateTagline: "aan jouw tafel.",
           privateDescription:
             'Geniet van een authentieke Thaise eetervaring<br class="hidden lg:block" /> bij jou thuis.',
-          privateButton: "Boek privé dining",
+          privateButton: "Ontdek private dining",
           cateringLabel: "CATERING",
           cateringTitle: "Catering met<br />Bangkokse smaak.",
           cateringTagline: "klaar om te delen",
@@ -3023,7 +3277,7 @@
             'Met zorg bereide Thaise gerechten voor<br class="hidden lg:block" /> vieringen, bijeenkomsten en bijzondere gelegenheden.',
           cateringButton: "Ontdek catering",
           storyLabel: "ONS VERHAAL",
-          storyTitle: "VAN BANGKOK,",
+          storyTitle: "Van Bangkok,",
           storyTagline: "met liefde.",
           storyBody1:
             'One Bite in Bangkok begon met een eenvoudig geloof:<br class="hidden lg:block" /> goed Thais eten brengt mensen samen.',
@@ -3056,6 +3310,7 @@
                   translations[language][element.dataset.i18n]),
             );
           updateWeeklyMenuImages(language);
+          refreshWeeklyCarouselLayout();
           document.querySelectorAll(".language-button").forEach((item) => {
             const active = item === button;
             item.classList.toggle("bg-[#c99043]", active);

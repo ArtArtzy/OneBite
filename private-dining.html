@@ -290,27 +290,6 @@
         color: var(--gold);
       }
 
-      .planning-divider {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin: 18px 4px 0;
-      }
-
-      .planning-divider::before,
-      .planning-divider::after {
-        height: 1px;
-        flex: 1;
-        background: #b87931;
-        content: "";
-      }
-
-      .planning-divider img {
-        width: 18px;
-        height: 18px;
-        object-fit: contain;
-      }
-
       .planning-description {
         margin: 16px 0 0;
         color: #f2e9df;
@@ -364,7 +343,7 @@
         background: #c99043;
         color: white;
         font-family: Georgia, "Times New Roman", serif;
-        font-size: 16px;
+        font-size: 18px;
         text-decoration: none;
       }
 
@@ -771,9 +750,52 @@
 
         .planning-cta {
           margin-top: 24px;
+          font-family: Arial, sans-serif;
+          font-size: 16px;
+          line-height: 1;
+        }
+      }
+
+      @media (max-width: 639px) {
+        .private-label {
+          display: none;
+        }
+
+        .private-title {
+          font-size: 2.184rem;
+          line-height: 1;
+          white-space: nowrap;
+        }
+
+        .private-tagline {
+          margin-top: 2px;
+          color: var(--gold);
+          font-size: 1.747rem;
+          font-style: normal;
+          line-height: 1;
+        }
+
+        .private-button {
+          width: max-content;
+          min-width: 0;
+          max-width: 100%;
+          height: 50px;
+          margin-top: 20px;
+          padding: 14px 24px;
+          border-radius: 10px;
+          font-family: Arial, sans-serif;
+          font-size: 16px;
+          line-height: 1;
+          white-space: nowrap;
+        }
+
+        .private-button span + span {
+          margin-left: 8px;
+          font-family: Arial, sans-serif;
         }
       }
     </style>
+    <link rel="stylesheet" href="mobile-home-menu.css?v=2" />
   </head>
   <body>
     <main class="private-page">
@@ -808,8 +830,13 @@
           <p class="private-description" data-i18n="privateDescription">
             Enjoy a thoughtfully prepared Thai dining experience in your own space.
           </p>
-          <a class="private-button" href="index.html#whatsapp">
-            <span data-i18n="privateButton">Discuss Your Dinner</span>
+          <a
+            class="private-button"
+            href="https://wa.me/31627202266"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span data-i18n="privateButton">Chat About Your Dinner</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -868,10 +895,6 @@
             Planning<br />something <span>special?</span>
           </h2>
 
-          <div class="planning-divider" aria-hidden="true">
-            <span></span><img src="images/flower.svg" alt="" /><span></span>
-          </div>
-
           <p class="planning-description" data-i18n="planningDescription">
             Tell us about your dinner and we’ll help create a memorable private Thai dining experience.
           </p>
@@ -895,9 +918,14 @@
             </article>
           </div>
 
-          <a class="planning-cta" href="index.html#whatsapp">
-            <img src="images/whatsappb.svg" alt="" />
-            <span data-i18n="planningButton">Chat on WhatsApp</span>
+          <a
+            class="planning-cta"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSflR8ZjUT-yUlz5VFNennr2xVfujTUSGegkylPgQVmcmujTdA/viewform"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span data-i18n="planningButton">Book Private Dining</span>
+            <span aria-hidden="true">&rarr;</span>
           </a>
           <p class="planning-note" data-i18n="planningNote">We’ll be in touch within 24 hours.</p>
         </div>
@@ -917,7 +945,7 @@
             <nav class="site-menu-social" aria-label="Social media">
               <a href="https://www.instagram.com/onebiteinbkk/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="images/instagram2.svg" alt="" /></a>
               <a href="https://www.facebook.com/p/One-bite-in-Bangkok-afhaal-100088665402753/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="images/facebook.svg" alt="" /></a>
-              <a href="https://wa.me/31627202266" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="images/whatsapp.svg" alt="" /></a>
+              <a href="https://wa.me/31627202266" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="images/whatsapp2.svg" alt="" /></a>
             </nav>
             <div class="menu-language-switcher" aria-label="Language selection">
               <button class="language-button menu-language-button" type="button" data-language="en" aria-pressed="true">EN</button>
@@ -951,7 +979,7 @@
           privateTitle: "Bangkok flavours,",
           privateTagline: "served at home.",
           privateDescription: "Enjoy a thoughtfully prepared Thai dining experience in your own space.",
-          privateButton: "Discuss Your Dinner",
+          privateButton: "Chat About Your Dinner",
           includedLabel: "WHAT'S INCLUDED",
           includedTitle: "A complete private<br><span>dining</span> experience.",
           includedItem1: "Personal menu<br>planning",
@@ -966,7 +994,7 @@
           planningItem2: "Book around<br>15 days in<br>advance",
           planningItem3: "Eindhoven,<br>Oirschot and<br>Son en Breugel<br>±10 km",
           planningItem4: "Menus tailored<br>to your<br>occasion",
-          planningButton: "Chat on WhatsApp",
+          planningButton: "Book Private Dining",
           planningNote: "We’ll be in touch within 24 hours.",
         },
         nl: {
@@ -980,7 +1008,7 @@
           privateTitle: "Bangkokse smaken,",
           privateTagline: "thuis geserveerd.",
           privateDescription: "Geniet van een zorgvuldig bereide Thaise eetervaring in je eigen ruimte.",
-          privateButton: "Bespreek je diner",
+          privateButton: "Chat over je diner",
           includedLabel: "WAT IS INBEGREPEN",
           includedTitle: "Een complete privé<br><span>dining</span>-ervaring.",
           includedItem1: "Persoonlijk menu<br>bespreken",
@@ -995,7 +1023,7 @@
           planningItem2: "Boek ongeveer<br>15 dagen<br>vooraf",
           planningItem3: "Eindhoven,<br>Oirschot en<br>Son en Breugel<br>±10 km",
           planningItem4: "Menu op maat<br>voor jouw<br>gelegenheid",
-          planningButton: "Chat via WhatsApp",
+          planningButton: "Boek private dining",
           planningNote: "We nemen binnen 24 uur contact met je op.",
         },
       };
@@ -1015,7 +1043,7 @@
       }
 
       function setLanguage(language) {
-        const copy = translations[language];
+        const copy = { ...translations.en, ...(translations[language] || {}) };
         document.documentElement.lang = language;
         document.querySelectorAll("[data-i18n]").forEach((element) => {
           const key = element.dataset.i18n;

@@ -603,6 +603,177 @@
 
       body.menu-open { overflow: hidden; }
 
+      /* Keep the About mobile menu identical to the Home menu. */
+      #site-menu {
+        display: none;
+        padding: 0;
+      }
+
+      #site-menu.is-open {
+        display: block;
+      }
+
+      #site-menu.hidden {
+        display: none;
+      }
+
+      @keyframes about-mobile-menu-slide-in {
+        from {
+          opacity: 0;
+          transform: translateX(-28px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      #site-menu > div {
+        height: 100%;
+        width: min(82vw, 300px);
+        max-width: none;
+        margin: 0;
+        padding: 24px 18px 20px;
+        background: #f7e9da;
+        box-shadow: 12px 0 30px rgb(0 0 0 / 28%);
+      }
+
+      #site-menu:not(.hidden) > div {
+        animation: about-mobile-menu-slide-in 320ms cubic-bezier(0.22, 1, 0.36, 1)
+          both;
+      }
+
+      #site-menu > div > div:first-child {
+        display: none;
+      }
+
+      #site-menu > div > div:nth-child(2) {
+        margin-top: 0;
+        overflow: hidden;
+        border-radius: 0;
+        background: transparent;
+      }
+
+      #site-menu .mobile-menu-logo {
+        display: block;
+        width: 112px;
+        height: auto;
+        margin: 0 auto 18px;
+      }
+
+      #site-menu nav[aria-label="Main navigation"] {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 4px 0 12px;
+        color: #484135;
+        font-size: 17px;
+        letter-spacing: 0.02em;
+      }
+
+      #site-menu nav[aria-label="Main navigation"] a {
+        display: flex;
+        min-height: 52px;
+        width: 100%;
+        align-items: center;
+        padding: 0 12px;
+        border-bottom: 1px solid #e4d5c3;
+        text-decoration: none;
+        transition:
+          background-color 180ms ease,
+          color 180ms ease,
+          padding 180ms ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      #site-menu nav[aria-label="Main navigation"] a::after {
+        margin-left: auto;
+        color: #c29052;
+        content: "\2192";
+      }
+
+      #site-menu nav[aria-label="Main navigation"] a:active,
+      #site-menu nav[aria-label="Main navigation"] a:focus-visible {
+        padding-left: 18px;
+        background: #efe0ce;
+        color: #a56f36;
+        outline: none;
+      }
+
+      #site-menu nav[aria-label="Social media"] {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
+        padding: 0;
+      }
+
+      #site-menu nav[aria-label="Social media"] a {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        min-height: 40px;
+        place-items: center;
+        border: 0;
+        border-radius: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      #site-menu .menu-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 12px 16px;
+      }
+
+      #site-menu .menu-footer .site-menu-social {
+        padding: 0;
+      }
+
+      #site-menu .menu-footer .site-menu-social img {
+        width: 23px;
+        height: 23px;
+        object-fit: contain;
+      }
+
+      #site-menu .menu-language-switcher {
+        display: flex;
+        width: 92px;
+        height: 32px;
+        overflow: hidden;
+        border: 1px solid #d6c4a8;
+        border-radius: 10px;
+        color: #ad9777;
+      }
+
+      #site-menu .menu-language-button {
+        flex: 1;
+        background: transparent;
+        color: #777;
+        font-size: 13px;
+        transition: background-color 160ms ease, color 160ms ease;
+      }
+
+      #site-menu .menu-language-button + .menu-language-button {
+        border-left: 1px solid #d6c4a8;
+      }
+
+      #site-menu .menu-language-button[aria-pressed="true"] {
+        background: #c99043;
+        color: white;
+      }
+
+      #site-menu .menu-language-button[aria-pressed="false"] {
+        background: #f1eee9;
+        color: #777;
+      }
+
+      #site-menu #menu-image {
+        display: none;
+      }
+
       .desktop-message { display: none; }
 
       @media (max-width: 639px) {
@@ -677,6 +848,69 @@
         .topbar > [data-i18n="topbar"] {
           position: relative;
           top: 3px;
+        }
+      }
+
+      @media (max-width: 639px) {
+        .about-content {
+          padding: 0 20px 20px;
+        }
+
+        .about-label {
+          display: none;
+        }
+
+        .about-copy {
+          width: 100%;
+          max-width: none;
+        }
+
+        .about-title {
+          margin-top: 10px;
+          color: var(--cream);
+          font-size: 1.747rem;
+          line-height: 1;
+          white-space: nowrap;
+        }
+
+        .about-tagline {
+          margin-top: 7px;
+          color: var(--gold);
+          font-size: 1.398rem;
+          font-style: italic;
+          line-height: 1;
+        }
+
+        .about-description {
+          width: calc(100vw - 20px);
+          max-width: none;
+          margin-top: 10px;
+          padding-right: 12px;
+          font-size: 16px;
+          line-height: 1.35;
+        }
+
+        .about-button {
+          width: max-content;
+          min-width: 0;
+          max-width: 100%;
+          height: 50px;
+          margin-top: 20px;
+          padding: 14px 24px;
+          border-radius: 10px;
+          font-family: Arial, sans-serif;
+          font-size: 16px;
+          line-height: 1;
+          white-space: nowrap;
+        }
+
+        .about-button img {
+          display: none;
+        }
+
+        .about-button span + span {
+          margin-left: 8px;
+          font-family: Arial, sans-serif;
         }
       }
 
@@ -796,7 +1030,55 @@
           font-size: 16px;
         }
       }
+
+      @media (max-width: 639px) {
+        .chef-title {
+          margin-top: 10px;
+          font-size: 2.4rem;
+          line-height: 1;
+        }
+
+        .chef-tagline {
+          margin: 3px 0 0;
+          color: var(--gold);
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: 1.75rem;
+          font-style: italic;
+          line-height: 1;
+        }
+
+        .chef-description {
+          display: none;
+        }
+
+        .chef-features {
+          display: none;
+        }
+
+        .chef-story-copy {
+          display: block;
+          margin-top: 17px;
+        }
+
+        .chef-story {
+          margin: 0;
+          color: #4b4435;
+          font-size: 16px;
+          line-height: 1.35;
+        }
+
+        .chef-signature {
+          margin: 18px 0 0;
+          color: var(--gold);
+          font-family: "Brush Script MT", "Segoe Script", cursive;
+          font-size: 30px;
+          font-style: italic;
+          line-height: 1;
+          text-align: right;
+        }
+      }
     </style>
+    <link rel="stylesheet" href="mobile-home-menu.css?v=2" />
   </head>
   <body>
     <main class="about-page">
@@ -826,14 +1108,19 @@
             <img src="images/flower.svg" alt="" />
             <span data-i18n="aboutLabel">OUR STORY</span>
           </div>
-          <h1 class="about-title" data-i18n="aboutTitle">From Bangkok,</h1>
-          <p class="about-tagline" data-i18n="aboutTagline">with heart.</p>
+          <h1 class="about-title" data-i18n="aboutTitle">Inspired by Bangkok,</h1>
+          <p class="about-tagline" data-i18n="aboutTagline">made for your table.</p>
           <p class="about-description" data-i18n="aboutDescription">
             One Bite in Bangkok was created from a love of authentic Thai food and the joy of bringing people together.
           </p>
-          <a class="about-button" href="index.html#whatsapp">
-            <img src="images/whatsapp.svg" alt="" />
+          <a
+            class="about-button"
+            href="https://wa.me/31627202266"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <span data-i18n="aboutButton">Chat on WhatsApp</span>
+            <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
       </div>
@@ -845,9 +1132,16 @@
             <span data-i18n="chefLabel">MEET THE CHEF</span>
           </div>
           <h2 class="chef-title" id="chef-title" data-i18n="chefTitle">
-            Thai flavours,<br /><span>made personally</span>
+            Thai flavours,
           </h2>
+          <p class="chef-tagline" data-i18n="chefTagline">made personally</p>
           <img class="chef-image" src="images/about-me-m.webp" alt="One Bite chef preparing Thai food" />
+          <div class="chef-story-copy">
+            <p class="chef-story" data-i18n="chefStory">
+              I&rsquo;m a Thai chef who believes the best meals come from the heart. Inspired by family recipes and the rich flavours of Thailand, I create each dish with care, using quality ingredients and time-honoured techniques.
+            </p>
+            <p class="chef-signature" data-i18n="chefSignature">Chef Book</p>
+          </div>
           <p class="chef-description" data-i18n="chefDescription">
             Every menu is personally prepared with care, from choosing ingredients to the final plate.
           </p>
@@ -913,25 +1207,83 @@
         </div>
       </section>
 
-      <div class="site-menu" id="site-menu" aria-hidden="true">
-        <div class="site-menu-panel">
-          <img class="mobile-menu-logo" src="images/logo-bw.svg" alt="One Bite in Bangkok" />
-          <nav class="site-menu-links" aria-label="Main navigation">
-            <a href="index.html#block-1" data-i18n="navHome">Home</a>
-            <a href="weekly-menu.html" data-i18n="navWeekly">The Weekly Bite</a>
-            <a href="private-dining.html" data-i18n="navPrivate">Private Dining</a>
-            <a href="catering.html" data-i18n="navCatering">Catering</a>
-            <a href="about.html" data-i18n="navAbout">About</a>
-          </nav>
-          <div class="menu-footer">
-            <nav class="site-menu-social" aria-label="Social media">
-              <a href="https://www.instagram.com/onebiteinbkk/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="images/instagram2.svg" alt="" /></a>
-              <a href="https://www.facebook.com/p/One-bite-in-Bangkok-afhaal-100088665402753/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="images/facebook.svg" alt="" /></a>
-              <a href="https://wa.me/31627202266" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="images/whatsapp.svg" alt="" /></a>
+      <div
+        id="site-menu"
+        class="site-menu fixed inset-0 z-50 bg-[#020a12]/80 px-5 pb-5 pt-5 sm:px-8 sm:pb-8 sm:pt-5"
+        aria-hidden="true"
+      >
+        <div class="mx-auto flex w-full max-w-[600px] flex-col">
+          <div
+            class="relative flex min-h-[50px] shrink-0 items-center justify-center rounded-[10px] border border-stone-300 bg-white px-16 py-3 text-[24px] leading-none tracking-[0.04em] text-stone-900"
+          >
+            <span data-i18n="topbar">ONE BITE IN BANGKOK</span>
+            <button
+              id="menu-close"
+              type="button"
+              class="absolute right-3 grid h-8 w-8 place-items-center"
+              aria-label="Close navigation menu"
+            >
+              <span class="absolute h-px w-8 rotate-45 bg-stone-900"></span>
+              <span class="absolute h-px w-8 -rotate-45 bg-stone-900"></span>
+            </button>
+          </div>
+          <div class="mt-2 overflow-hidden rounded-[10px] bg-white">
+            <img
+              class="mobile-menu-logo hidden"
+              src="images/logo-bw.svg"
+              alt="One Bite in Bangkok"
+            />
+            <nav
+              class="flex shrink-0 flex-col items-center gap-3 py-5 text-[15px] leading-none text-stone-800"
+              aria-label="Main navigation"
+            >
+              <a href="index.html#block-1" data-i18n="navHome">Home</a>
+              <a href="weekly-menu.html" data-i18n="navWeekly">The Weekly Bite</a>
+              <a href="private-dining.html" data-i18n="navPrivate"
+                >Private Dining</a
+              >
+              <a href="catering.html" data-i18n="navCatering">Catering</a>
+              <a href="about.html" data-i18n="navAbout">About</a>
             </nav>
-            <div class="menu-language-switcher" aria-label="Language selection">
-              <button class="language-button menu-language-button" type="button" data-language="en" aria-pressed="true">EN</button>
-              <button class="language-button menu-language-button" type="button" data-language="nl" aria-pressed="false">NL</button>
+            <div class="menu-footer">
+              <nav class="site-menu-social" aria-label="Social media">
+                <a href="https://www.instagram.com/onebiteinbkk/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                  ><img src="images/instagram2.svg" alt=""
+                /></a>
+                <a href="https://www.facebook.com/p/One-bite-in-Bangkok-afhaal-100088665402753/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+                  ><img src="images/facebook.svg" alt=""
+                /></a>
+                <a href="https://wa.me/31627202266" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                  ><img src="images/whatsapp2.svg" alt=""
+                /></a>
+              </nav>
+              <div class="menu-language-switcher" aria-label="Language selection">
+                <button
+                  class="language-button menu-language-button"
+                  type="button"
+                  data-language="en"
+                  aria-pressed="true"
+                >
+                  EN
+                </button>
+                <button
+                  class="language-button menu-language-button"
+                  type="button"
+                  data-language="nl"
+                  aria-pressed="false"
+                >
+                  NL
+                </button>
+              </div>
+            </div>
+            <div class="px-3 pb-3">
+              <div
+                id="menu-image"
+                class="aspect-[16/9] w-full bg-cover bg-center"
+                style="background-image: url(&quot;images/menu1.webp&quot;)"
+                aria-label="Thai food"
+                role="img"
+              ></div>
             </div>
           </div>
         </div>
@@ -946,8 +1298,10 @@
     </section>
 
     <script>
-      const menu = document.querySelector("#site-menu");
+      const siteMenu = document.querySelector("#site-menu");
       const menuToggle = document.querySelector("#menu-toggle");
+      const menuClose = document.querySelector("#menu-close");
+      const menuImage = document.querySelector("#menu-image");
       const languageButtons = [...document.querySelectorAll(".language-button")];
       const translations = {
         en: {
@@ -958,12 +1312,15 @@
           navCatering: "Catering",
           navAbout: "About",
           aboutLabel: "OUR STORY",
-          aboutTitle: "From Bangkok,",
-          aboutTagline: "with heart.",
+          aboutTitle: "Inspired by Bangkok,",
+          aboutTagline: "made for your table.",
           aboutDescription: "One Bite in Bangkok was created from a love of authentic Thai food and the joy of bringing people together.",
           aboutButton: "Chat on WhatsApp",
           chefLabel: "MEET THE CHEF",
-          chefTitle: "Thai flavours,<br><span>made personally</span>",
+          chefTitle: "Thai flavours,",
+          chefTagline: "made personally",
+          chefStory: "I&rsquo;m a Thai chef who believes the best meals come from the heart. Inspired by family recipes and the rich flavours of Thailand, I create each dish with care, using quality ingredients and time-honoured techniques.",
+          chefSignature: "Chef Book",
           chefDescription: "Every menu is personally prepared with care, from choosing ingredients to the final plate.",
           chefFeature1: "Authentic Thai cooking",
           chefFeature2: "Personal approach",
@@ -987,12 +1344,15 @@
           navCatering: "Catering",
           navAbout: "Over ons",
           aboutLabel: "ONS VERHAAL",
-          aboutTitle: "Uit Bangkok,",
-          aboutTagline: "met liefde.",
+          aboutTitle: "Geïnspireerd door Bangkok,",
+          aboutTagline: "gemaakt voor jouw tafel.",
           aboutDescription: "One Bite in Bangkok is ontstaan uit liefde voor authentiek Thais eten en het plezier om mensen samen te brengen.",
           aboutButton: "Chat via WhatsApp",
           chefLabel: "ONTMOET DE CHEF",
-          chefTitle: "Thaise smaken,<br><span>persoonlijk bereid</span>",
+          chefTitle: "Thaise smaken,",
+          chefTagline: "persoonlijk bereid",
+          chefStory: "Ik ben een Thaise chef die gelooft dat de beste maaltijden uit het hart komen. Geïnspireerd door familierecepten en de rijke smaken van Thailand bereid ik elk gerecht met zorg, met kwaliteitsingrediënten en beproefde technieken.",
+          chefSignature: "Chef Book",
           chefDescription: "Elk menu wordt met zorg persoonlijk bereid, van het kiezen van ingrediënten tot het laatste bord.",
           chefFeature1: "Authentiek Thais koken",
           chefFeature2: "Persoonlijke aanpak",
@@ -1011,15 +1371,17 @@
       };
 
       function closeMenu() {
-        menu.classList.remove("is-open");
-        menu.setAttribute("aria-hidden", "true");
+        siteMenu.classList.remove("is-open");
+        siteMenu.setAttribute("aria-hidden", "true");
         menuToggle.setAttribute("aria-expanded", "false");
         document.body.classList.remove("menu-open");
       }
 
       function openMenu() {
-        menu.classList.add("is-open");
-        menu.setAttribute("aria-hidden", "false");
+        const imageNumber = Math.floor(Math.random() * 5) + 1;
+        menuImage.style.backgroundImage = `url('images/menu${imageNumber}.webp')`;
+        siteMenu.classList.add("is-open");
+        siteMenu.setAttribute("aria-hidden", "false");
         menuToggle.setAttribute("aria-expanded", "true");
         document.body.classList.add("menu-open");
       }
@@ -1037,10 +1399,13 @@
       }
 
       menuToggle.addEventListener("click", openMenu);
-      menu.addEventListener("click", (event) => {
-        if (event.target === menu) closeMenu();
+      menuClose.addEventListener("click", closeMenu);
+      siteMenu.addEventListener("click", (event) => {
+        if (event.target === siteMenu) closeMenu();
       });
-      menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+      siteMenu
+        .querySelectorAll("a")
+        .forEach((link) => link.addEventListener("click", closeMenu));
       languageButtons.forEach((button) => {
         button.addEventListener("click", () => setLanguage(button.dataset.language));
       });
@@ -1056,7 +1421,9 @@
       );
       chefObserver.observe(chefBlock);
       window.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && menu.classList.contains("is-open")) closeMenu();
+        if (event.key === "Escape" && siteMenu.classList.contains("is-open")) {
+          closeMenu();
+        }
       });
     </script>
   </body>
